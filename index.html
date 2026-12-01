@@ -1,0 +1,2815 @@
+
+<!doctype html>
+<html lang="sv">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Ryggenhuset – Vid sjön i Dalarna</title>
+
+    <link rel="stylesheet"
+          href="assets/css/style.css">
+
+
+    <!-- ICON LIBRARY -->
+
+    <script defer
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+    </script>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+        });
+
+    </script>
+
+</head>
+
+<body id="top">
+
+    <!-- =====================================
+         HEADER
+         ===================================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+
+            <!-- LOGOTYPE -->
+
+            <a class="brand" href="#top">
+
+                <span>Ryggenhuset</span>
+
+                <img class="brand-symbol"
+                     src="assets/images/dalahäst.png"
+                     alt=""
+                     aria-hidden="true">
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav aria-label="Huvudmeny">
+
+                <a href="#huset">
+                    Huset &amp; bilder                </a>
+
+                <a href="#upplevelser">
+                    Upplevelser                </a>
+
+                <a href="#priser">
+                    Priser                </a>
+
+
+                <!-- =====================================
+                     LANGUAGE DROPDOWN
+                     ===================================== -->
+
+                <details class="language-dropdown">
+
+
+                    <!-- CURRENT LANGUAGE -->
+
+                    <summary aria-label="Välj språk">
+
+                        <span
+                            class="language-flag flag-se"
+                            aria-hidden="true">
+                        </span>
+
+                        <span class="language-code">
+                            SV                        </span>
+
+                        <i data-lucide="chevron-down"
+                           aria-hidden="true"></i>
+
+                    </summary>
+
+
+                    <!-- LANGUAGE OPTIONS -->
+
+                    <div class="language-menu">
+
+                        
+                            <a href="?lang=sv"
+                               lang="sv"
+                               hreflang="sv"
+                               class="language-option active"
+                               aria-current="true">
+
+                                <span
+                                    class="language-flag flag-se"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="language-code">
+
+                                    SV
+                                </span>
+
+                                <span class="language-name">
+
+                                    Svenska
+                                </span>
+
+
+                                
+                                    <i data-lucide="check"
+                                       class="language-check"
+                                       aria-hidden="true"></i>
+
+                                
+                            </a>
+
+                        
+                            <a href="?lang=en"
+                               lang="en"
+                               hreflang="en"
+                               class="language-option "
+                               >
+
+                                <span
+                                    class="language-flag flag-gb"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="language-code">
+
+                                    EN
+                                </span>
+
+                                <span class="language-name">
+
+                                    English
+                                </span>
+
+
+                                
+                            </a>
+
+                        
+                            <a href="?lang=de"
+                               lang="de"
+                               hreflang="de"
+                               class="language-option "
+                               >
+
+                                <span
+                                    class="language-flag flag-de"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="language-code">
+
+                                    DE
+                                </span>
+
+                                <span class="language-name">
+
+                                    Deutsch
+                                </span>
+
+
+                                
+                            </a>
+
+                        
+                            <a href="?lang=nl"
+                               lang="nl"
+                               hreflang="nl"
+                               class="language-option "
+                               >
+
+                                <span
+                                    class="language-flag flag-nl"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="language-code">
+
+                                    NL
+                                </span>
+
+                                <span class="language-name">
+
+                                    Nederlands
+                                </span>
+
+
+                                
+                            </a>
+
+                        
+                            <a href="?lang=da"
+                               lang="da"
+                               hreflang="da"
+                               class="language-option "
+                               >
+
+                                <span
+                                    class="language-flag flag-dk"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="language-code">
+
+                                    DA
+                                </span>
+
+                                <span class="language-name">
+
+                                    Dansk
+                                </span>
+
+
+                                
+                            </a>
+
+                        
+                            <a href="?lang=nb"
+                               lang="nb"
+                               hreflang="nb"
+                               class="language-option "
+                               >
+
+                                <span
+                                    class="language-flag flag-no"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="language-code">
+
+                                    NO
+                                </span>
+
+                                <span class="language-name">
+
+                                    Norsk
+                                </span>
+
+
+                                
+                            </a>
+
+                        
+                            <a href="?lang=fr"
+                               lang="fr"
+                               hreflang="fr"
+                               class="language-option "
+                               >
+
+                                <span
+                                    class="language-flag flag-fr"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="language-code">
+
+                                    FR
+                                </span>
+
+                                <span class="language-name">
+
+                                    Français
+                                </span>
+
+
+                                
+                            </a>
+
+                        
+                    </div>
+
+                </details>
+
+
+                <!-- BOOKING BUTTON -->
+
+                <button class="btn header-booking"
+                        type="button"
+                        onclick="openBooking()"
+                        aria-haspopup="dialog">
+
+                    <i data-lucide="calendar-days"
+                       aria-hidden="true"></i>
+
+                    <span>Boka stugan</span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         BOOKING POPUP
+         ===================================== -->
+
+    <dialog class="booking-modal"
+            id="bookingModal"
+            aria-labelledby="bookingTitle">
+
+        <div class="booking-modal-content">
+
+
+            <!-- CLOSE BUTTON -->
+
+            <button class="booking-close"
+                    type="button"
+                    onclick="closeBooking()"
+                    aria-label="Stäng bokningsfönstret">
+
+                <i data-lucide="x"
+                   aria-hidden="true"></i>
+
+            </button>
+
+
+            <!-- INTRODUCTION -->
+
+            <div class="booking-intro">
+
+                <div class="booking-main-icon">
+
+                    <i data-lucide="calendar-days"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h2 id="bookingTitle">
+
+                    Boka din vistelse
+                </h2>
+
+                <p>
+
+                    För bokning, tillgänglighet och frågor är du varmt välkommen att kontakta oss via telefon eller e-post.
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 CONTACT OPTIONS
+                 ===================================== -->
+
+            <div class="booking-contact">
+
+
+                <!-- TELEPHONE -->
+
+                <a class="booking-contact-card"
+                   href="tel:+46706785821">
+
+                    <div class="booking-contact-icon">
+
+                        <i data-lucide="phone"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="booking-contact-text">
+
+                        <strong>
+
+                            Ring oss
+                        </strong>
+
+                        <span>
+
+                            070-678 58 21
+                        </span>
+
+                    </div>
+
+                    <i data-lucide="arrow-up-right"
+                       class="booking-contact-arrow"
+                       aria-hidden="true"></i>
+
+                </a>
+
+
+                <!-- EMAIL -->
+
+                <a class="booking-contact-card"
+                   href="mailto:l.samuelsson@hotmail.com?subject=Bokningsf%C3%B6rfr%C3%A5gan%20-%20Ryggenhuset">
+
+                    <div class="booking-contact-icon">
+
+                        <i data-lucide="mail"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="booking-contact-text">
+
+                        <strong>
+
+                            Skicka e-post
+                        </strong>
+
+                        <span>
+
+                            l.samuelsson@hotmail.com
+                        </span>
+
+                    </div>
+
+                    <i data-lucide="arrow-up-right"
+                       class="booking-contact-arrow"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- BOOKING FOOTER -->
+
+            <div class="booking-modal-footer">
+
+                <button class="btn booking-dismiss"
+                        type="button"
+                        onclick="closeBooking()">
+
+                    Stäng
+                </button>
+
+                <p>
+
+                    Vi ser fram emot att välkomna er till Ryggenhuset!
+                </p>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+         ===================================== -->
+
+    <script>
+
+        /* OPEN BOOKING POPUP */
+
+        function openBooking() {
+
+            const modal =
+                document.getElementById('bookingModal');
+
+            if (modal && !modal.open) {
+
+                modal.showModal();
+
+                document.body.classList.add('modal-open');
+
+            }
+
+        }
+
+
+        /* CLOSE BOOKING POPUP */
+
+        function closeBooking() {
+
+            const modal =
+                document.getElementById('bookingModal');
+
+            if (modal && modal.open) {
+
+                modal.close();
+
+            }
+
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const modal =
+                document.getElementById('bookingModal');
+
+            const languageDropdown =
+                document.querySelector('.language-dropdown');
+
+
+            /* RESTORE PAGE SCROLLING */
+
+            if (modal) {
+
+                modal.addEventListener('close', function () {
+
+                    document.body.classList.remove('modal-open');
+
+                });
+
+
+                /* CLOSE BOOKING WHEN CLICKING OUTSIDE */
+
+                modal.addEventListener('click', function (event) {
+
+                    if (event.target !== modal) return;
+
+                    const rect = modal.getBoundingClientRect();
+
+                    const outside =
+                        event.clientX < rect.left ||
+                        event.clientX > rect.right ||
+                        event.clientY < rect.top ||
+                        event.clientY > rect.bottom;
+
+                    if (outside) {
+
+                        closeBooking();
+
+                    }
+
+                });
+
+            }
+
+
+            /* CLOSE LANGUAGE DROPDOWN WHEN CLICKING OUTSIDE */
+
+            if (languageDropdown) {
+
+                document.addEventListener('click', function (event) {
+
+                    if (!languageDropdown.contains(event.target)) {
+
+                        languageDropdown.removeAttribute('open');
+
+                    }
+
+                });
+
+
+                /* CLOSE LANGUAGE DROPDOWN WITH ESCAPE */
+
+                document.addEventListener('keydown', function (event) {
+
+                    if (
+                        event.key === 'Escape' &&
+                        languageDropdown.open
+                    ) {
+
+                        languageDropdown.removeAttribute('open');
+
+                        languageDropdown.querySelector('summary').focus();
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script><main>
+<section class="hero">
+
+    <!-- BACKGROUND IMAGE -->
+
+    <img class="hero-background"
+         src="assets/images/gallery/utomhus3.jpg"
+         alt="Ryggenhuset vid sjön">
+
+
+    <!-- DARK FOREST GREEN OVERLAY -->
+
+    <div class="hero-overlay"></div>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="hero-layout">
+
+        <!-- INTRODUCTION -->
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+
+                Ryggen · Dalarna · Sverige
+            </div>
+
+            <div class="hero-decoration"></div>
+
+            <h1>Ryggenhuset</h1>
+
+            <p>
+
+                Ett ombonat fritidshus vid sjön, med vedeldad bastu, sprakande brasa och plats för hela familjen.
+            </p>
+
+        </div>
+
+
+        <!-- FACILITIES -->
+
+        <div class="cabin-facilities">
+
+            <h2>Stugans faciliteter</h2>
+
+            <div class="facilities-grid">
+
+
+                <!-- GUESTS -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="users"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>6 gäster</span>
+
+                </div>
+
+
+                <!-- BEDROOMS -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="bed-double"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>2 sovrum</span>
+
+                </div>
+
+
+                <!-- FLOOR AREA -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="house"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>90 m²</span>
+
+                </div>
+
+
+                <!-- LAKE -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="waves"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>30 m till sjön</span>
+
+                </div>
+
+
+                <!-- SAUNA -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="heater"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>Vedeldad bastu</span>
+
+                </div>
+
+
+                <!-- FIREPLACE -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="flame"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>Eldstad</span>
+
+                </div>
+
+
+                <!-- WIFI -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="wifi"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>WiFi</span>
+
+                </div>
+
+
+                <!-- EV CHARGING -->
+
+                <div class="facility">
+
+                    <div class="facility-icon">
+                        <i data-lucide="battery-charging"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <span>Elbils-laddning</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     HOUSE & GALLERY
+     ===================================== -->
+
+<section class="section house-gallery" id="huset">
+
+
+    <!-- GALLERY NAVIGATION ANCHOR -->
+
+    <span id="bilder"
+          class="house-gallery-anchor"
+          aria-hidden="true"></span>
+
+
+    <!-- =====================================
+         LEFT SIDE — PHOTO GALLERY
+         ===================================== -->
+
+    <div class="house-gallery-media">
+
+        
+            <div class="cabin-slideshow"
+                 id="cabinSlideshow">
+
+                <div class="slideshow-stage">
+
+
+                    <!-- GALLERY IMAGES -->
+
+                    
+                        
+                        <div class="slideshow-slide active"
+                             data-index="0">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 1">
+
+                                <img src="assets/images/gallery/altan1.jpg"
+                                     alt="Ryggenhuset – Bild 1"
+                                     loading="eager"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="1">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 2">
+
+                                <img src="assets/images/gallery/badrum.jpg"
+                                     alt="Ryggenhuset – Bild 2"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="2">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 3">
+
+                                <img src="assets/images/gallery/badrum2.jpg"
+                                     alt="Ryggenhuset – Bild 3"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="3">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 4">
+
+                                <img src="assets/images/gallery/bastu1.jpg"
+                                     alt="Ryggenhuset – Bild 4"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="4">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 5">
+
+                                <img src="assets/images/gallery/bastu2.jpg"
+                                     alt="Ryggenhuset – Bild 5"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="5">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 6">
+
+                                <img src="assets/images/gallery/bastu3.jpg"
+                                     alt="Ryggenhuset – Bild 6"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="6">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 7">
+
+                                <img src="assets/images/gallery/bastu4.jpg"
+                                     alt="Ryggenhuset – Bild 7"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="7">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 8">
+
+                                <img src="assets/images/gallery/brygga.jpg"
+                                     alt="Ryggenhuset – Bild 8"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="8">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 9">
+
+                                <img src="assets/images/gallery/brygga2.jpg"
+                                     alt="Ryggenhuset – Bild 9"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="9">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 10">
+
+                                <img src="assets/images/gallery/hall.jpg"
+                                     alt="Ryggenhuset – Bild 10"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="10">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 11">
+
+                                <img src="assets/images/gallery/k%C3%B6k.jpg"
+                                     alt="Ryggenhuset – Bild 11"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="11">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 12">
+
+                                <img src="assets/images/gallery/k%C3%B6k2.jpg"
+                                     alt="Ryggenhuset – Bild 12"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="12">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 13">
+
+                                <img src="assets/images/gallery/matbord.jpg"
+                                     alt="Ryggenhuset – Bild 13"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="13">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 14">
+
+                                <img src="assets/images/gallery/sovrum1.jpg"
+                                     alt="Ryggenhuset – Bild 14"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="14">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 15">
+
+                                <img src="assets/images/gallery/sovrum2.jpg"
+                                     alt="Ryggenhuset – Bild 15"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="15">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 16">
+
+                                <img src="assets/images/gallery/sovrum3.jpg"
+                                     alt="Ryggenhuset – Bild 16"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="16">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 17">
+
+                                <img src="assets/images/gallery/sovrum4.jpg"
+                                     alt="Ryggenhuset – Bild 17"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="17">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 18">
+
+                                <img src="assets/images/gallery/sovrumbord.jpg"
+                                     alt="Ryggenhuset – Bild 18"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="18">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 19">
+
+                                <img src="assets/images/gallery/utomhus1.jpg"
+                                     alt="Ryggenhuset – Bild 19"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="19">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 20">
+
+                                <img src="assets/images/gallery/utomhus2.jpg"
+                                     alt="Ryggenhuset – Bild 20"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="20">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 21">
+
+                                <img src="assets/images/gallery/utomhus3.jpg"
+                                     alt="Ryggenhuset – Bild 21"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="21">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 22">
+
+                                <img src="assets/images/gallery/vardagsrum.jpg"
+                                     alt="Ryggenhuset – Bild 22"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+                        
+                        <div class="slideshow-slide "
+                             data-index="22">
+
+                            <button class="slideshow-image-button"
+                                    type="button"
+                                    aria-label="Förstora bild 23">
+
+                                <img src="assets/images/gallery/vardagsrum2.jpg"
+                                     alt="Ryggenhuset – Bild 23"
+                                     loading="lazy"
+                                     decoding="async">
+
+                            </button>
+
+                        </div>
+
+                    
+
+                    <!-- NAVIGATION ARROWS -->
+
+                    
+                        <button class="slideshow-arrow slideshow-prev"
+                                type="button"
+                                id="slideshowPrev"
+                                aria-label="Föregående bild">
+
+                            <i data-lucide="chevron-left"
+                               aria-hidden="true"></i>
+
+                        </button>
+
+
+                        <button class="slideshow-arrow slideshow-next"
+                                type="button"
+                                id="slideshowNext"
+                                aria-label="Nästa bild">
+
+                            <i data-lucide="chevron-right"
+                               aria-hidden="true"></i>
+
+                        </button>
+
+                    
+
+                    <!-- FULLSCREEN BUTTON -->
+
+                    <button class="slideshow-expand"
+                            type="button"
+                            id="slideshowExpand"
+                            aria-label="Öppna bildgalleriet">
+
+                        <i data-lucide="maximize"
+                           aria-hidden="true"></i>
+
+                    </button>
+
+
+                    <!-- IMAGE COUNTER -->
+
+                    <div class="slideshow-counter">
+
+                        <i data-lucide="images"
+                           aria-hidden="true"></i>
+
+                        <span id="slideshowCounter">
+
+                            1 / 23
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GALLERY HINT -->
+
+            <div class="house-gallery-hint">
+
+                <i data-lucide="maximize-2"
+                   aria-hidden="true"></i>
+
+                <span>
+                    Klicka på bilden för att öppna bildgalleriet                </span>
+
+            </div>
+
+        
+    </div>
+
+
+    <!-- =====================================
+         RIGHT SIDE — HOUSE DESCRIPTION
+         ===================================== -->
+
+    <div class="house-gallery-copy">
+
+        <div class="eyebrow">
+            Ert hem i Dalarna        </div>
+
+        <h2>En plats att landa på.</h2>
+
+        <p>
+            Vakna nära vattnet, njut av frukost på altanen i söderläge och avsluta dagen framför en sprakande brasa. Här finns två sovrum, ett välutrustat kök och gott om utrymme för avkoppling och gemenskap.        </p>
+
+        <p>
+            Efter en dag i naturen kan du koppla av i den vedeldade bastun eller slå dig ner framför braskaminen eller den öppna spisen. Huset är utrustat med WiFi, diskmaskin och tvättmaskin för en bekväm vistelse. Här finns även carport och laddbox för elbil.        </p>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================
+     FULLSCREEN IMAGE GALLERY
+     ===================================== -->
+
+<dialog class="gallery-lightbox"
+        id="galleryLightbox"
+        aria-label="Bildgalleri">
+
+
+    <!-- TOOLBAR -->
+
+    <div class="lightbox-toolbar">
+
+        <span id="galleryCounter"
+              aria-live="polite"></span>
+
+        <button class="lightbox-close"
+                type="button"
+                id="galleryClose"
+                aria-label="Stäng bildgalleriet">
+
+            <i data-lucide="x"
+               aria-hidden="true"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- PREVIOUS IMAGE -->
+
+    <button class="lightbox-nav lightbox-prev"
+            type="button"
+            id="galleryPrev"
+            aria-label="Föregående bild">
+
+        <i data-lucide="chevron-left"
+           aria-hidden="true"></i>
+
+    </button>
+
+
+    <!-- ACTIVE IMAGE -->
+
+    <div class="lightbox-content">
+
+        <img id="galleryActiveImage"
+             alt="">
+
+        <div id="galleryCaption"
+             class="lightbox-caption"></div>
+
+    </div>
+
+
+    <!-- NEXT IMAGE -->
+
+    <button class="lightbox-nav lightbox-next"
+            type="button"
+            id="galleryNext"
+            aria-label="Nästa bild">
+
+        <i data-lucide="chevron-right"
+           aria-hidden="true"></i>
+
+    </button>
+
+</dialog>
+
+
+<!-- =====================================
+     GALLERY JAVASCRIPT
+     ===================================== -->
+
+<script>
+
+(function () {
+
+    const slideshow =
+        document.getElementById('cabinSlideshow');
+
+    if (!slideshow) return;
+
+
+    const slides = Array.from(
+        slideshow.querySelectorAll('.slideshow-slide')
+    );
+
+    const slideshowCounter =
+        document.getElementById('slideshowCounter');
+
+    const lightbox =
+        document.getElementById('galleryLightbox');
+
+    const activeImage =
+        document.getElementById('galleryActiveImage');
+
+    const lightboxCounter =
+        document.getElementById('galleryCounter');
+
+    const lightboxCaption =
+        document.getElementById('galleryCaption');
+
+
+    let currentIndex = 0;
+    let previousOverflow = '';
+
+    const totalImages = slides.length;
+
+    if (!totalImages) return;
+
+
+    /* =====================================
+       DISPLAY SLIDE
+       ===================================== */
+
+    function showSlide(index) {
+
+        currentIndex =
+            (index + totalImages) % totalImages;
+
+        slides.forEach(function (slide, i) {
+
+            slide.classList.toggle(
+                'active',
+                i === currentIndex
+            );
+
+        });
+
+        slideshowCounter.textContent =
+            (currentIndex + 1) + ' / ' + totalImages;
+
+        if (lightbox.open) {
+
+            updateLightbox();
+
+        }
+
+    }
+
+
+    /* =====================================
+       UPDATE FULLSCREEN IMAGE
+       ===================================== */
+
+    function updateLightbox() {
+
+        const image =
+            slides[currentIndex].querySelector('img');
+
+        activeImage.src = image.src;
+        activeImage.alt = image.alt;
+
+        lightboxCounter.textContent =
+            (currentIndex + 1) + ' / ' + totalImages;
+
+
+        /* USE THE ALREADY TRANSLATED IMAGE CAPTION */
+
+        lightboxCaption.textContent = image.alt;
+
+    }
+
+
+    /* =====================================
+       OPEN FULLSCREEN GALLERY
+       ===================================== */
+
+    function openLightbox() {
+
+        if (lightbox.open) return;
+
+        updateLightbox();
+
+        previousOverflow =
+            document.body.style.overflow;
+
+        lightbox.showModal();
+
+        document.body.style.overflow = 'hidden';
+
+    }
+
+
+    /* CLOSE FULLSCREEN GALLERY */
+
+    function closeLightbox() {
+
+        if (lightbox.open) {
+
+            lightbox.close();
+
+        }
+
+    }
+
+
+    /* RESTORE PAGE SCROLLING */
+
+    lightbox.addEventListener('close', function () {
+
+        document.body.style.overflow =
+            previousOverflow;
+
+    });
+
+
+    /* =====================================
+       SLIDESHOW NAVIGATION
+       ===================================== */
+
+    const prev =
+        document.getElementById('slideshowPrev');
+
+    const next =
+        document.getElementById('slideshowNext');
+
+
+    if (prev) {
+
+        prev.addEventListener('click', function () {
+
+            showSlide(currentIndex - 1);
+
+        });
+
+    }
+
+
+    if (next) {
+
+        next.addEventListener('click', function () {
+
+            showSlide(currentIndex + 1);
+
+        });
+
+    }
+
+
+    /* =====================================
+       OPEN GALLERY BY CLICKING IMAGE
+       ===================================== */
+
+    slides.forEach(function (slide) {
+
+        slide.querySelector('.slideshow-image-button')
+            .addEventListener('click', openLightbox);
+
+    });
+
+
+    document.getElementById('slideshowExpand')
+        .addEventListener('click', openLightbox);
+
+
+    /* =====================================
+       FULLSCREEN NAVIGATION
+       ===================================== */
+
+    const galleryPrev =
+        document.getElementById('galleryPrev');
+
+    const galleryNext =
+        document.getElementById('galleryNext');
+
+
+    galleryPrev.addEventListener('click', function () {
+
+        showSlide(currentIndex - 1);
+
+    });
+
+
+    galleryNext.addEventListener('click', function () {
+
+        showSlide(currentIndex + 1);
+
+    });
+
+
+    galleryPrev.hidden = totalImages < 2;
+    galleryNext.hidden = totalImages < 2;
+
+
+    document.getElementById('galleryClose')
+        .addEventListener('click', closeLightbox);
+
+
+    /* =====================================
+       KEYBOARD NAVIGATION
+       ===================================== */
+
+    document.addEventListener('keydown', function (event) {
+
+        if (!lightbox.open) return;
+
+        if (event.key === 'ArrowLeft') {
+
+            event.preventDefault();
+
+            showSlide(currentIndex - 1);
+
+        }
+
+        if (event.key === 'ArrowRight') {
+
+            event.preventDefault();
+
+            showSlide(currentIndex + 1);
+
+        }
+
+    });
+
+
+    /* =====================================
+       CLOSE WHEN CLICKING BACKGROUND
+       ===================================== */
+
+    lightbox.addEventListener('click', function (event) {
+
+        if (event.target === lightbox) {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    /* =====================================
+       MOBILE SWIPE NAVIGATION
+       ===================================== */
+
+    function enableSwipe(element) {
+
+        let startX = 0;
+        let startY = 0;
+        let lastSwipe = 0;
+
+
+        element.addEventListener(
+            'touchstart',
+            function (event) {
+
+                startX =
+                    event.changedTouches[0].screenX;
+
+                startY =
+                    event.changedTouches[0].screenY;
+
+            },
+            { passive: true }
+        );
+
+
+        element.addEventListener(
+            'touchend',
+            function (event) {
+
+                const distanceX =
+                    event.changedTouches[0].screenX
+                    - startX;
+
+                const distanceY =
+                    event.changedTouches[0].screenY
+                    - startY;
+
+
+                if (
+                    Math.abs(distanceX) < 50 ||
+                    Math.abs(distanceX) < Math.abs(distanceY)
+                ) return;
+
+
+                lastSwipe = Date.now();
+
+
+                if (distanceX < 0) {
+
+                    showSlide(currentIndex + 1);
+
+                } else {
+
+                    showSlide(currentIndex - 1);
+
+                }
+
+            },
+            { passive: true }
+        );
+
+
+        element.addEventListener(
+            'click',
+            function (event) {
+
+                if (Date.now() - lastSwipe < 350) {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                }
+
+            },
+            true
+        );
+
+    }
+
+
+    enableSwipe(
+        slideshow.querySelector('.slideshow-stage')
+    );
+
+    enableSwipe(activeImage);
+
+
+    /* INITIALISE LUCIDE ICONS */
+
+    if (window.lucide) {
+
+        window.lucide.createIcons();
+
+    }
+
+})();
+
+</script>
+
+
+
+<div class="dark">
+
+    <section class="section" id="upplevelser">
+
+
+        <!-- =====================================
+             INTRODUCTION — ALWAYS VISIBLE
+             ===================================== -->
+
+        <div class="split activities-intro">
+
+            <div>
+
+                <div class="eyebrow">
+
+                    Upptäck Dalarna året runt
+                </div>
+
+
+                <h2>
+
+                    Utanför dörren väntar Dalarna.
+                </h2>
+
+
+                <p>
+
+                    Här möts sommarens bad, fiske och skogspromenader av vinterns skidåkning och varma bastukvällar.
+                </p>
+
+
+                <p>
+
+                    Förutom alla äventyr som väntar i skogen och på sjön finns det gott om sevärdheter, kultur, restauranger och aktiviteter inom bekvämt avstånd från Ryggenhuset.
+                </p>
+
+
+                <a class="activity-link"
+                   href="https://www.visitdalarna.se/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Besök Visit Dalarna &#8599;
+
+                </a>
+
+            </div>
+
+
+            <!-- INTRODUCTION IMAGE -->
+
+            <div class="photo">
+
+                <span>
+
+                    Bastun vid vattnet
+                </span>
+
+                <img src="assets/images/vy.jpg"
+                     alt="Bastu vid sjön"
+                     loading="lazy"
+                     onerror="this.remove()">
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             EXPANDABLE ACTIVITIES SECTION
+             ===================================== -->
+
+        <details class="activities-expandable">
+
+
+            <!-- OPEN / CLOSE -->
+
+            <summary class="activities-toggle">
+
+                <span class="activities-toggle-label">
+
+                    <span class="label-closed">
+
+                        Upptäck Dalarna – aktiviteter och besöksmål
+                    </span>
+
+                    <span class="label-open">
+
+                        Dölj aktiviteter och besöksmål
+                    </span>
+
+                </span>
+
+                <span class="activities-toggle-icon"
+                      aria-hidden="true">
+                </span>
+
+            </summary>
+
+
+            <!-- =================================
+                 EXPANDED CONTENT
+                 ================================= -->
+
+            <div class="activities-expanded-content">
+
+
+                <!-- HEADING -->
+
+                <div class="activities-heading">
+
+                    <div class="eyebrow">
+
+                        Utflykter &amp; besöksmål
+                    </div>
+
+
+                    <h2>
+
+                        Hitta ditt nästa äventyr.
+                    </h2>
+
+
+                    <p>
+
+                        Från historiska världsarv och kulturella upplevelser till golfbanor och skidbackar. Här är några av våra tips på saker att göra i närheten.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================
+                     ACTIVITY CARDS
+                     ================================= -->
+
+                <div class="activities-grid">
+
+                    
+                        
+                        <article class="activity-card">
+
+
+                            <!-- ACTIVITY IMAGE -->
+
+                            <div class="activity-image">
+
+                                
+                                    <img
+                                        src="assets/images/Falunriver.jpg"
+                                        alt="Upptäck Falun"
+                                        loading="lazy">
+
+                                
+                            </div>
+
+
+                            <!-- CARD CONTENT -->
+
+                            <div class="activity-content">
+
+                                <div class="activity-meta">
+
+                                    Stadsliv &amp; restauranger
+                                </div>
+
+
+                                <h3>
+
+                                    Upptäck Falun
+                                </h3>
+
+
+                                <p>
+
+                                    Strosa längs Faluån, upptäck stadens butiker och njut av mysiga kaféer och trevliga restauranger.
+                                </p>
+
+
+                                <!-- EXTERNAL LINKS -->
+
+                                <div class="activity-links">
+
+                                    
+                                        <a href="https://www.visitdalarna.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Upptäck Falun &#8599;
+
+                                        </a>
+
+                                    
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    
+                        
+                        <article class="activity-card">
+
+
+                            <!-- ACTIVITY IMAGE -->
+
+                            <div class="activity-image">
+
+                                
+                                    <img
+                                        src="assets/images/falugruva.jpg"
+                                        alt="Falu gruva"
+                                        loading="lazy">
+
+                                
+                            </div>
+
+
+                            <!-- CARD CONTENT -->
+
+                            <div class="activity-content">
+
+                                <div class="activity-meta">
+
+                                    Historia &amp; världsarv
+                                </div>
+
+
+                                <h3>
+
+                                    Falu gruva
+                                </h3>
+
+
+                                <p>
+
+                                    Följ med på en guidad tur genom gruvans djupa gångar och upplev en fascinerande del av Sveriges historia. Ett spännande besöksmål för både stora och små.
+                                </p>
+
+
+                                <!-- EXTERNAL LINKS -->
+
+                                <div class="activity-links">
+
+                                    
+                                        <a href="https://www.falugruva.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Besök Falu gruva &#8599;
+
+                                        </a>
+
+                                    
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    
+                        
+                        <article class="activity-card">
+
+
+                            <!-- ACTIVITY IMAGE -->
+
+                            <div class="activity-image">
+
+                                
+                                    <img
+                                        src="assets/images/carllarsson.jpg"
+                                        alt="Carl Larsson-gården"
+                                        loading="lazy">
+
+                                
+                            </div>
+
+
+                            <!-- CARD CONTENT -->
+
+                            <div class="activity-content">
+
+                                <div class="activity-meta">
+
+                                    Konst &amp; kultur
+                                </div>
+
+
+                                <h3>
+
+                                    Carl Larsson-gården
+                                </h3>
+
+
+                                <p>
+
+                                    Besök Carl och Karin Larssons konstnärshem i Sundborn. Upplev den unika miljö som inspirerat generationer inom svensk konst och inredning.
+                                </p>
+
+
+                                <!-- EXTERNAL LINKS -->
+
+                                <div class="activity-links">
+
+                                    
+                                        <a href="https://www.carllarsson.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Besök Carl Larsson-gården &#8599;
+
+                                        </a>
+
+                                    
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    
+                        
+                        <article class="activity-card">
+
+
+                            <!-- ACTIVITY IMAGE -->
+
+                            <div class="activity-image">
+
+                                
+                                    <img
+                                        src="assets/images/golf.jpg"
+                                        alt="Golf i vackra omgivningar"
+                                        loading="lazy">
+
+                                
+                            </div>
+
+
+                            <!-- CARD CONTENT -->
+
+                            <div class="activity-content">
+
+                                <div class="activity-meta">
+
+                                    Sport &amp; friluftsliv
+                                </div>
+
+
+                                <h3>
+
+                                    Golf i vackra omgivningar
+                                </h3>
+
+
+                                <p>
+
+                                    Ta med golfklubborna på semestern. Inom bilavstånd från Ryggen finns flera trevliga golfbanor med varierande utmaningar.
+                                </p>
+
+
+                                <!-- EXTERNAL LINKS -->
+
+                                <div class="activity-links">
+
+                                    
+                                        <a href="https://www.dalsjogolf.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Dalsjö Golfbana &#8599;
+
+                                        </a>
+
+                                    
+                                        <a href="http://www.aspebodagolf.com/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Aspeboda Golfbana &#8599;
+
+                                        </a>
+
+                                    
+                                        <a href="https://www.hoforsgk.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Hofors Golfklubb &#8599;
+
+                                        </a>
+
+                                    
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    
+                        
+                        <article class="activity-card">
+
+
+                            <!-- ACTIVITY IMAGE -->
+
+                            <div class="activity-image">
+
+                                
+                                    <img
+                                        src="assets/images/längdskidor.jpg"
+                                        alt="Längdskidåkning"
+                                        loading="lazy">
+
+                                
+                            </div>
+
+
+                            <!-- CARD CONTENT -->
+
+                            <div class="activity-content">
+
+                                <div class="activity-meta">
+
+                                    Vinter &amp; friluftsliv
+                                </div>
+
+
+                                <h3>
+
+                                    Längdskidåkning
+                                </h3>
+
+
+                                <p>
+
+                                    Upplev vintern i Dalarnas vackra skidspår. Åk längdskidor på Lugnet i Falun eller upptäck skidspåren i Hosjö, cirka 15 minuter från Ryggen.
+                                </p>
+
+
+                                <!-- EXTERNAL LINKS -->
+
+                                <div class="activity-links">
+
+                                    
+                                        <a href="https://www.lugnet.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Lugnet i Falun &#8599;
+
+                                        </a>
+
+                                    
+                                        <a href="https://www.skidspar.se/dalarna/falun/pumpen"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Skidspår i Hosjö &#8599;
+
+                                        </a>
+
+                                    
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    
+                        
+                        <article class="activity-card">
+
+
+                            <!-- ACTIVITY IMAGE -->
+
+                            <div class="activity-image">
+
+                                
+                                    <img
+                                        src="assets/images/Romme.jpg"
+                                        alt="Alpin skidåkning"
+                                        loading="lazy">
+
+                                
+                            </div>
+
+
+                            <!-- CARD CONTENT -->
+
+                            <div class="activity-content">
+
+                                <div class="activity-meta">
+
+                                    Vinter &amp; äventyr
+                                </div>
+
+
+                                <h3>
+
+                                    Alpin skidåkning
+                                </h3>
+
+
+                                <p>
+
+                                    Tillbringa dagen i skidbacken och avsluta kvällen framför brasan i Ryggenhuset. Både Romme Alpin och Kungsberget ligger ungefär en timmes bilresa bort.
+                                </p>
+
+
+                                <!-- EXTERNAL LINKS -->
+
+                                <div class="activity-links">
+
+                                    
+                                        <a href="https://www.rommealpin.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Romme Alpin &#8599;
+
+                                        </a>
+
+                                    
+                                        <a href="https://www.kungsberget.se/"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            Kungsberget &#8599;
+
+                                        </a>
+
+                                    
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    
+                </div>
+
+
+                <!-- =================================
+                     EVENTS IN DALARNA
+                     ================================= -->
+
+                <div class="activities-more">
+
+                    <div>
+
+                        <div class="eyebrow">
+
+                            Det händer i Dalarna
+                        </div>
+
+
+                        <h3>
+
+                            Vad händer under din vistelse?
+                        </h3>
+
+
+                        <p>
+
+                            Upptäck konserter, marknader, utställningar, familjeaktiviteter och lokala evenemang under ditt besök.
+                        </p>
+
+                    </div>
+
+
+                    <a class="activities-button"
+                       href="https://www.visitdalarna.se/evenemang/evenemangen"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Se aktuella evenemang &#8599;
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </details>
+
+    </section>
+
+</div><section class="section pricing-section" id="priser">
+
+    <!-- =====================================
+         SECTION HEADING
+         ===================================== -->
+
+    <div class="pricing-heading">
+
+        <div class="eyebrow">
+            Planera din vistelse        </div>
+
+        <h2>Priser &amp; boende</h2>
+
+        <p>
+            En avkopplande vistelse vid sjön, året om. Välj det alternativ som passar er bäst.        </p>
+
+    </div>
+
+
+    <!-- =====================================
+         PRICING CARDS
+         ===================================== -->
+
+    <div class="pricing-grid">
+
+
+        <!-- LOW SEASON -->
+
+        <article class="pricing-card">
+
+            <div class="pricing-category">
+
+                Veckovistelse
+            </div>
+
+            <h3>Lågsäsong</h3>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-amount">
+
+                5 000 kr
+            </div>
+
+            <div class="pricing-unit">
+
+                per vecka
+            </div>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-period">
+
+                Utanför högsäsong
+            </div>
+
+            <div class="pricing-detail">
+
+                <i data-lucide="calendar-days"
+                   aria-hidden="true"></i>
+
+                Lördag – lördag
+            </div>
+
+        </article>
+
+
+        <!-- HIGH SEASON -->
+
+        <article class="pricing-card pricing-featured">
+
+            <div class="pricing-category">
+
+                Veckovistelse
+            </div>
+
+            <h3>Högsäsong</h3>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-amount">
+
+                8 000 kr
+            </div>
+
+            <div class="pricing-unit">
+
+                per vecka
+            </div>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-period">
+
+                Under skollov
+            </div>
+
+            <div class="pricing-detail">
+
+                <i data-lucide="calendar-days"
+                   aria-hidden="true"></i>
+
+                Lördag – lördag
+            </div>
+
+        </article>
+
+
+        <!-- WEEKEND -->
+
+        <article class="pricing-card">
+
+            <div class="pricing-category">
+
+                Kortare vistelse
+            </div>
+
+            <h3>Weekend</h3>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-amount">
+
+                4 000 kr
+            </div>
+
+            <div class="pricing-unit">
+
+                per vistelse
+            </div>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-period">
+
+                Under lågsäsong
+            </div>
+
+            <div class="pricing-detail">
+
+                <i data-lucide="calendar-days"
+                   aria-hidden="true"></i>
+
+                Torsdag – söndag
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- =====================================
+         RENTAL INFORMATION
+         ===================================== -->
+
+    <div class="pricing-information">
+
+        <h3>Bra att veta inför vistelsen</h3>
+
+        <div class="rental-information-grid">
+
+
+            <!-- ARRIVAL AND DEPARTURE -->
+
+            <div class="rental-information-item">
+
+                <div class="rental-icon">
+
+                    <i data-lucide="calendar-days"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Ankomst &amp; avresa</h4>
+
+                    <p>
+                        Vid veckobokning sker ankomst lördag kl. 15.00 och avresa följande lördag kl. 14.00.                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INCLUDED -->
+
+            <div class="rental-information-item">
+
+                <div class="rental-icon">
+
+                    <i data-lucide="circle-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Detta ingår</h4>
+
+                    <p>
+                        El, ved och WiFi ingår i hyrespriset.                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLEANING -->
+
+            <div class="rental-information-item">
+
+                <div class="rental-icon">
+
+                    <i data-lucide="brush"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Slutstädning</h4>
+
+                    <p>
+                        Slutstädning kan bokas som tillval för 1 500 kr.                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BED LINEN -->
+
+            <div class="rental-information-item">
+
+                <div class="rental-icon">
+
+                    <i data-lucide="bed-double"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Sänglinne</h4>
+
+                    <p>
+                        Medtag egna lakan.                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PETS -->
+
+            <div class="rental-information-item">
+
+                <div class="rental-icon">
+
+                    <i data-lucide="dog"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Husdjur</h4>
+
+                    <p>
+                        Hundar är varmt välkomna. Katter är däremot inte tillåtna.                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SHARED FACILITIES -->
+
+            <div class="rental-information-item">
+
+                <div class="rental-icon">
+
+                    <i data-lucide="waves"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Bastu, bryggor &amp; strand</h4>
+
+                    <p>
+                        Bastu, bryggor och strandmark delas med värdarna när de vistas på granntomten.                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         ADDITIONAL INFORMATION
+         ===================================== -->
+
+    <div class="pricing-notice">
+
+        <div class="pricing-notice-icon">
+
+            <i data-lucide="info"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div>
+
+            <h4>Information om omgivningen</h4>
+
+            <p>
+                Järnvägen mellan Falun och Gävle löper längs tomtens norra gräns.            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         BOOKING
+         ===================================== -->
+
+    <div class="pricing-booking">
+
+        <h3>Välkommen till Ryggenhuset</h3>
+
+        <p>
+            Kontakta oss för information om lediga datum, bokning och eventuella frågor inför er vistelse.        </p>
+
+        <button class="pricing-booking-button"
+                type="button"
+                onclick="openBooking()"
+                aria-haspopup="dialog">
+
+            <i data-lucide="calendar-days"
+               aria-hidden="true"></i>
+
+            <span>Skicka en bokningsförfrågan</span>
+
+        </button>
+
+    </div>
+
+</section></main>
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- RYGGENHUSET -->
+
+            <div class="footer-column">
+
+                <a class="footer-brand" href="#top">
+                    Ryggenhuset                </a>
+
+                <p>
+                    Nära naturen.<br>
+                    Långt från vardagen.                </p>
+
+                <p>
+                    Ryggen, Dalarna<br>
+                    Sverige                </p>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-column">
+
+                <h3>Kontakt</h3>
+
+                <p>Lena &amp; Lars Samuelsson</p>
+
+                <a class="footer-contact-link"
+                   href="tel:+46706785821">
+
+                    <i data-lucide="phone" aria-hidden="true"></i>
+
+                    070-678 58 21
+                </a>
+
+                <a class="footer-contact-link"
+                   href="mailto:l.samuelsson@hotmail.com">
+
+                    <i data-lucide="mail" aria-hidden="true"></i>
+
+                    l.samuelsson@hotmail.com
+                </a>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="footer-column">
+
+                <h3>Information</h3>
+
+                <a href="#huset">
+                    Huset &amp; bilder                </a>
+
+                <a href="#upplevelser">
+                    Upplevelser                </a>
+
+                <a href="#priser">
+                    Priser &amp; boende                </a>
+
+                <button class="footer-text-button"
+                        type="button"
+                        onclick="openBooking()"
+                        aria-haspopup="dialog">
+
+                    Bokning &amp; kontakt
+                </button>
+
+                <a href="https://www.visitdalarna.se/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Visit Dalarna &#8599;
+
+                </a>
+
+                <a href="https://www.visitdalarna.se/evenemang/evenemangen"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Evenemang i Dalarna &#8599;
+
+                </a>
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <div class="footer-column footer-location">
+
+                <div class="footer-location-heading">
+
+                    <h3>Hitta hit</h3>
+
+                    <a class="footer-directions"
+                       href="https://www.google.com/maps/dir/?api=1&amp;destination=60.5887548%2C15.9763958"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i data-lucide="navigation"
+                           aria-hidden="true"></i>
+
+                        Vägbeskrivning &#8599;
+
+                    </a>
+
+                </div>
+
+                <div class="footer-map">
+
+                    <iframe
+                        src="https://maps.google.com/maps?q=60.5887548,15.9763958&amp;z=15&amp;t=k&amp;hl=sv&amp;output=embed"
+                        title="Hitta till Ryggenhuset"
+                        width="100%"
+                        height="300"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
