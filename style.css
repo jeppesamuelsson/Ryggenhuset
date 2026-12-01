@@ -1,0 +1,7327 @@
+
+/* =========================================
+   01. VARIABLES
+   ========================================= */
+
+:root {
+    --forest: #172b23;
+    --forest-dark: #172b23;
+    --forest-light: #304a3d;
+    --red: #963f32;
+    --linen: #f5f1e8;
+    --ink: #292d29;
+    --sand: #ded5c5;
+    --cream: #fffaf2;
+    --muted: #d1d8d0;
+    --red-hover: #7e3328;
+}
+
+
+/* =========================================
+   02. GLOBAL STYLES
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--linen);
+    color: var(--ink);
+    font: 16px/1.65 system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.brand {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin: 0 0 22px;
+}
+
+h3 {
+    font-size: 1.6rem;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+small {
+    display: block;
+    margin-top: 10px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   04. BUTTONS
+   ========================================= */
+
+.btn,
+button {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    border: 0;
+    border-radius: 3px;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn:hover,
+button:hover {
+    background: var(--red-hover);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   06. PROPERTY FACTS
+   ========================================= */
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--cream);
+    padding: 25px 6%;
+    text-align: center;
+    gap: 12px;
+}
+
+.facts b {
+    display: block;
+    font: 25px Georgia, serif;
+}
+
+
+/* =========================================
+   07. GENERAL SECTION LAYOUT
+   ========================================= */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 5%;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px;
+    align-items: center;
+}
+
+.dark {
+    background: var(--forest);
+    color: white;
+}
+
+
+/* =========================================
+   08. PHOTOS & IMAGE PLACEHOLDERS
+   ========================================= */
+
+.photo {
+    min-height: 330px;
+    background: var(--sand) center/cover;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.photo span {
+    background: var(--linen);
+    color: var(--ink);
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   09. HOUSE & AMENITIES
+   ========================================= */
+
+.amenities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 0;
+    list-style: none;
+}
+
+.amenities li::before {
+    content: '✓ ';
+    color: var(--forest);
+}
+
+
+/* =========================================
+   10. ACTIVITIES & EXPERIENCES
+   ========================================= */
+
+/* Introduction */
+
+.activities-intro {
+    margin-bottom: 35px;
+}
+
+.activities-intro p {
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.activity-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--linen);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 5px;
+    transition: color 0.2s ease;
+}
+
+.activity-link:hover {
+    color: var(--linen);
+}
+
+
+/* Expandable activities */
+.activities-expandable {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.activities-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 22px 28px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    color: var(--linen);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.activities-toggle:hover,
+.activities-expandable[open] .activities-toggle {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.activities-toggle::-webkit-details-marker { display: none; }
+.activities-toggle::marker { content: ""; }
+.activities-toggle:focus-visible {
+    outline: 2px solid var(--linen);
+    outline-offset: 4px;
+}
+
+.activities-toggle-icon {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+}
+
+.activities-toggle-icon::before,
+.activities-toggle-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 13px;
+    height: 1px;
+    background: var(--linen);
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease;
+}
+
+.activities-toggle-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.activities-expandable[open] .activities-toggle-icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.activities-toggle .label-open { display: none; }
+.activities-expandable[open] .label-closed { display: none; }
+.activities-expandable[open] .label-open { display: inline; }
+
+.activities-expanded-content { padding-top: 45px; }
+.activities-expandable:not([open]) .activities-expanded-content { display: none; }
+.activities-expandable[open] .activities-expanded-content {
+    animation: activitiesFadeIn 0.4s ease both;
+}
+
+@keyframes activitiesFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Activities heading */
+
+.activities-heading {
+    max-width: 700px;
+    margin-bottom: 35px;
+}
+
+.activities-heading .eyebrow {
+    color: var(--linen);
+    margin-bottom: 12px;
+}
+
+.activities-heading h2 {
+    margin-bottom: 15px;
+}
+
+.activities-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+
+/* Activities grid */
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+
+/* Activity card */
+
+.activity-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* Activity image & empty placeholder */
+
+.activity-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    background: var(--forest-dark);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.activity-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.activity-card:hover .activity-image img {
+    transform: scale(1.035);
+}
+
+
+/* Activity content */
+
+.activity-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.activity-meta {
+    color: var(--linen);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.activity-content h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--linen);
+    margin: 0 0 15px;
+}
+
+.activity-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin: 0 0 25px;
+}
+
+
+/* Activity links */
+
+.activity-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.activity-content > a {
+    margin-top: auto;
+}
+
+.activity-content a {
+    display: block;
+    color: var(--linen);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.activity-content a:hover {
+    color: var(--linen);
+    text-decoration: underline;
+}
+
+
+/* Events banner */
+
+.activities-more {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    margin-top: 50px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+}
+
+.activities-more .eyebrow {
+    color: var(--linen);
+}
+
+.activities-more h3 {
+    font-family: Georgia, serif;
+    color: var(--linen);
+    font-size: 30px;
+    font-weight: 400;
+    margin: 10px 0;
+}
+
+.activities-more p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* Events button */
+
+.activities-button {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 15px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    color: var(--linen);
+    font-size: 13px;
+    text-decoration: none;
+    text-align: center;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.activities-button:hover {
+    background: var(--linen);
+    color: var(--forest);
+    text-decoration: none;
+}
+
+
+/* =========================================
+   11. GALLERY
+   ========================================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gallery .photo {
+    min-height: 220px;
+}
+
+
+/* =========================================
+   12. PRICES & ACCOMMODATION
+   ========================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tile {
+    background: var(--cream);
+    padding: 25px;
+    border: 1px solid #e1d8c8;
+}
+
+.tile h3 {
+    margin: 10px 0;
+}
+
+.price {
+    font: 34px Georgia, serif;
+}
+
+.notice {
+    background: #e8dfd0;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   13. CONTACT & FORM ELEMENTS
+   ========================================= */
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #a99f90;
+    background: #fffdf8;
+    font: inherit;
+    border-radius: 3px;
+}
+
+form button {
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   14. FOOTER
+   ========================================= */
+
+footer.site-footer {
+    display: block;
+    background: var(--forest-dark);
+    color: var(--linen);
+    padding: 60px 30px 25px;
+    margin-top: 60px;
+    border: none;
+    width: 100%;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+
+/* Footer grid */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.6fr;
+    gap: 35px;
+    padding-bottom: 40px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+
+/* Footer brand */
+
+.footer-brand {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--linen);
+    margin-bottom: 8px;
+}
+
+
+/* Footer typography */
+
+.site-footer .footer-column h3 {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--linen);
+    margin: 0 0 12px;
+}
+
+.site-footer p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.site-footer a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+
+/* Footer buttons */
+
+.site-footer .footer-button {
+    display: inline-block;
+    padding: 10px 16px;
+    margin-top: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--linen);
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.site-footer .footer-button:hover {
+    background: var(--linen);
+    color: var(--forest);
+    text-decoration: none;
+}
+
+
+/* Footer map */
+
+.footer-location {
+    width: 100%;
+}
+
+.footer-map {
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--sand);
+}
+
+.footer-map iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: none;
+}
+
+.footer-map-caption {
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+
+/* Bottom footer */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.site-footer .footer-bottom a {
+    font-size: 12px;
+}
+
+
+/* =========================================
+   15. RESPONSIVE — TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .activities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .activities-more {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    .split {
+        gap: 35px;
+    }
+
+}
+
+
+/* =========================================
+   16. RESPONSIVE — SMALL TABLET
+   ========================================= */
+
+@media (max-width: 720px) {
+
+    .split,
+    .cards,
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .photo {
+        min-height: 240px;
+    }
+
+    .activities-intro {
+        margin-bottom: 35px;
+    }
+
+}
+
+
+/* =========================================
+   17. RESPONSIVE — MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    /* Activities */
+
+    .activities-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .activities-intro {
+        margin-bottom: 25px;
+    }
+
+    .activity-content {
+        padding: 22px;
+    }
+
+    .activity-content h3 {
+        font-size: 26px;
+    }
+
+    .activities-more {
+        padding: 25px;
+        margin-top: 30px;
+        gap: 20px;
+    }
+
+    .activities-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .activities-toggle {
+        padding: 18px 20px;
+        font-size: 14px;
+        gap: 15px;
+    }
+
+    .activities-expanded-content { padding-top: 30px; }
+    .activities-toggle-icon { width: 30px; height: 30px; }
+
+    /* Footer */
+
+    footer.site-footer {
+        padding: 40px 22px 25px;
+        margin-top: 40px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .footer-map iframe {
+        height: 250px;
+    }
+
+    .footer-location .footer-button {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   18. ACCESSIBILITY — REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .activity-card:hover {
+        transform: none;
+    }
+
+    .activity-card:hover .activity-image img {
+        transform: none;
+    }
+
+}
+
+/* HEADER & HERO — RYGGENHUSET */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 0;
+    background: var(--forest-dark);
+    color: var(--linen);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 10px 4%;
+    gap: 30px;
+}
+.site-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -.5px;
+    color: var(--linen);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.brand-symbol {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(18px,2.4vw,32px);
+    flex-wrap: nowrap;
+}
+.site-header nav a {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--linen);
+    transition: color .2s ease;
+}
+.site-header nav a:not(.btn):hover { color: white; text-decoration: underline; text-underline-offset: 5px; }
+.site-header .header-booking, .hero .hero-booking {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-family: Georgia, serif;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+.site-header .header-booking { padding: 11px 18px; font-size: 18px; }
+.site-header .header-booking:hover, .hero .hero-booking:hover { background: var(--red-hover); color: white; }
+.header-booking svg { width: 21px; height: 21px; stroke-width: 1.7; flex-shrink: 0; }
+.hero .hero-booking { padding: 16px 25px; font-size: 19px; }
+.hero-booking svg { width: 24px; height: 24px; flex-shrink: 0; transition: transform .2s ease; }
+.hero-booking:hover svg { transform: translateX(4px); }
+html { scroll-padding-top: 85px; }
+
+/* HERO */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 490px;
+    width: 100%;
+    padding: 45px 4.5%;
+    background: var(--forest-dark);
+    color: var(--linen);
+}
+.hero-background {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.20) brightness(.80) saturate(1.20);
+    z-index: 0;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(23,43,35,.96) 0%, rgba(23,43,35,.83) 25%, rgba(23,43,35,.48) 45%, rgba(23,43,35,.12) 70%, rgba(23,43,35,.08) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+.hero-layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+    align-items: center;
+    gap: clamp(35px,7vw,120px);
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+.hero-content { position: relative; width: 100%; max-width: 700px; }
+.hero .eyebrow {
+    font-family: Georgia, serif;
+    font-size: clamp(13px,1.5vw,19px);
+    font-weight: 400;
+    letter-spacing: .16em;
+    text-transform: none;
+    color: var(--linen);
+    margin: 0 0 20px;
+}
+.hero-decoration { width: 65px; height: 3px; background: var(--linen); margin-bottom: 22px; }
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(3rem,5.8vw,6rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+    color: var(--linen);
+    margin: 0 0 24px;
+}
+.hero .hero-content p {
+    max-width: 550px;
+    font-family: Georgia, serif;
+    font-size: clamp(18px,2vw,26px);
+    line-height: 1.5;
+    color: var(--linen);
+    margin: 0 0 30px;
+}
+
+/* CABIN FACILITIES */
+.cabin-facilities {
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+    padding: 25px 22px 28px;
+    background: rgba(245,241,232,.98);
+    color: var(--forest-dark);
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 14px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.cabin-facilities h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(24px,2.6vw,34px);
+    font-weight: 600;
+    letter-spacing: -.8px;
+    line-height: 1.2;
+    color: var(--forest-dark);
+    margin: 0 0 24px;
+}
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(12,minmax(0,1fr));
+    column-gap: 8px;
+    row-gap: 22px;
+    align-items: start;
+}
+.facility { grid-column: span 3; display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.facility:nth-child(n+9) { grid-column: span 4; }
+.facility-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    color: var(--forest-dark);
+    border: 1px solid rgba(35,61,50,.75);
+    border-radius: 9px;
+    background: transparent;
+}
+.facility-icon > svg { width: 29px; height: 29px; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.facility > span { display: block; font-family: system-ui,sans-serif; font-size: 13px; font-weight: 400; line-height: 1.3; color: var(--forest-dark); overflow-wrap: anywhere; }
+.facility-check {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: var(--forest);
+    color: var(--linen);
+    border: 2px solid var(--linen);
+    border-radius: 50%;
+}
+.facility-check svg { width: 11px; height: 11px; stroke-width: 2.5; }
+
+/* HEADER & HERO RESPONSIVE */
+@media (max-width: 1100px) {
+    .header-container { padding: 10px 4%; gap: 20px; }
+    .site-header .brand { font-size: 27px; }
+    .brand-symbol { width: 44px; height: 44px; }
+    .site-header nav { gap: 20px; }
+    .site-header nav a { font-size: 18px; }
+    .site-header .header-booking { font-size: 16px; padding: 10px 15px; }
+    .hero { min-height: 440px; padding: 35px 4%; }
+    .hero-layout { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 35px; }
+    .hero h1 { font-size: clamp(2.5rem,5.5vw,4.5rem); }
+    .hero .hero-content p { font-size: 20px; }
+    .cabin-facilities { padding: 22px 15px; }
+    .cabin-facilities h2 { font-size: 27px; }
+    .facility-icon { width: 42px; height: 42px; }
+    .facility-icon > svg { width: 25px; height: 25px; }
+    .facility > span { font-size: 12px; }
+}
+@media (max-width: 900px) {
+    .site-header { position: relative; }
+    .header-container { flex-direction: column; align-items: center; padding: 14px 5%; gap: 15px; }
+    .site-header .brand { font-size: 28px; }
+    .brand-symbol { width: 42px; height: 42px; }
+    .site-header nav { justify-content: center; flex-wrap: wrap; gap: 16px; }
+    .site-header nav a { font-size: 17px; }
+    .site-header .header-booking { padding: 9px 14px; font-size: 15px; }
+    .header-booking svg { width: 17px; height: 17px; }
+    .hero { min-height: 0; padding: 35px 5%; }
+    .hero-layout { grid-template-columns: minmax(0,1fr); gap: 30px; }
+    .hero-content { max-width: 650px; }
+    .hero-overlay { background: linear-gradient(180deg,rgba(23,43,35,.85) 0%,rgba(23,43,35,.68) 50%,rgba(23,43,35,.40) 100%); }
+    .hero .eyebrow { font-size: 13px; margin-bottom: 15px; }
+    .hero-decoration { width: 45px; height: 2px; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2.6rem,9vw,4rem); margin-bottom: 18px; }
+    .hero .hero-content p { font-size: 19px; margin-bottom: 22px; }
+    .hero .hero-booking { padding: 13px 18px; font-size: 16px; }
+    .cabin-facilities { max-width: 100%; justify-self: stretch; padding: 24px 18px; border-radius: 10px; }
+    .cabin-facilities h2 { font-size: 27px; margin-bottom: 22px; }
+    .facilities-grid { column-gap: 8px; row-gap: 20px; }
+    .facility-icon { width: 44px; height: 44px; }
+    .facility-icon > svg { width: 26px; height: 26px; }
+    .facility > span { font-size: 12px; }
+    html { scroll-padding-top: 20px; }
+}
+/* Compact phone layout — desktop and tablet remain unchanged */
+@media (max-width: 600px) {
+    .header-container {
+        padding: 8px 4%;
+        gap: 5px;
+    }
+    .site-header .brand { font-size: 24px; gap: 8px; }
+    .brand-symbol { width: 32px; height: 32px; }
+    .site-header nav { gap: 4px 12px; width: 100%; }
+    .site-header nav a { font-size: 14px; padding: 5px 0; }
+    .site-header .header-booking {
+        font-size: 13px;
+        padding: 7px 10px;
+        gap: 5px;
+        border-radius: 4px;
+    }
+    .header-booking svg { width: 15px; height: 15px; }
+
+    .hero { min-height: 0; padding: 20px 4%; }
+    .hero-layout { gap: 18px; }
+    .hero .eyebrow { font-size: 11px; margin-bottom: 8px; letter-spacing: .12em; }
+    .hero-decoration { width: 36px; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(32px, 9vw, 46px); margin-bottom: 10px; }
+    .hero .hero-content p { font-size: 16px; line-height: 1.45; margin-bottom: 14px; }
+    .hero .hero-booking { padding: 10px 13px; font-size: 15px; gap: 8px; border-radius: 4px; }
+    .hero-booking svg { width: 18px; height: 18px; }
+
+    .cabin-facilities { padding: 12px 10px 14px; border-radius: 8px; }
+    .cabin-facilities h2 { font-size: 21px; margin: 0 0 12px; letter-spacing: -.3px; }
+    .facilities-grid { column-gap: 4px; row-gap: 10px; }
+    .facility-icon { width: 32px; height: 32px; margin-bottom: 4px; border-radius: 6px; }
+    .facility-icon > svg { width: 20px; height: 20px; }
+    .facility > span { font-size: 11px; line-height: 1.2; }
+    .facility-check { width: 15px; height: 15px; right: -4px; bottom: -4px; }
+    .facility-check svg { width: 9px; height: 9px; }
+
+    .section { padding: 32px 5%; }
+    .section h2 { font-size: clamp(24px, 6.5vw, 32px); margin-bottom: 15px; }
+    .split, .cards, .gallery { gap: 14px; }
+    .photo { min-height: 200px; }
+    .gallery .photo { min-height: 180px; }
+    .activities-grid { gap: 14px; }
+    .activity-content, .tile, .notice { padding: 16px; }
+    .activities-more { padding: 18px; margin-top: 20px; }
+    footer.site-footer { padding: 28px 5% 18px; margin-top: 28px; }
+    .footer-grid { gap: 22px; padding-bottom: 24px; }
+}
+@media (max-width: 360px) {
+    .site-header nav { column-gap: 9px; }
+    .site-header nav a { font-size: 13px; }
+    .site-header .header-booking { font-size: 12px; }
+    .facility > span { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-booking svg { transition: none; }
+    .hero-booking:hover svg { transform: none; }
+}
+
+/* =========================================
+   COMPACT HERO — WITHOUT BOOKING BUTTON
+   ========================================= */
+
+.hero {
+    min-height: 380px;
+    padding: 30px 4.5%;
+}
+
+.hero .hero-content p {
+    margin-bottom: 0;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .hero {
+        min-height: 350px;
+        padding: 25px 4%;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 0;
+        padding: 22px 5%;
+    }
+
+    .hero-layout {
+        gap: 20px;
+    }
+
+}
+
+
+/* SMALL PHONES */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 18px 4%;
+    }
+
+    .hero-layout {
+        gap: 16px;
+    }
+
+    .hero .hero-content p {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 0;
+    }
+
+}
+
+/* =========================================
+   BOOKING POPUP
+   ========================================= */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+
+/* MODAL CONTAINER */
+
+.booking-modal {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 440px;
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--linen);
+    color: var(--forest);
+
+    border: 0;
+    border-radius: 12px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+}
+
+
+.booking-modal[open] {
+    animation: bookingFadeIn 0.25s ease both;
+}
+
+
+/* BACKGROUND OVERLAY */
+
+.booking-modal::backdrop {
+    background: rgba(23, 43, 35, 0.75);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+
+/* INNER CONTENT */
+
+.booking-modal-content {
+    position: relative;
+
+    padding: 35px 28px 25px;
+}
+
+
+/* CLOSE BUTTON */
+
+.booking-close {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--forest);
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+
+.booking-close:hover {
+    background: rgba(35, 61, 50, 0.08);
+}
+
+
+.booking-close svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* =========================================
+   BOOKING INTRODUCTION
+   ========================================= */
+
+.booking-intro {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+
+.booking-main-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    background: var(--forest);
+    color: var(--linen);
+
+    border-radius: 50%;
+}
+
+
+.booking-main-icon svg {
+    width: 27px;
+    height: 27px;
+
+    stroke-width: 1.6;
+}
+
+
+.booking-intro h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+
+    line-height: 1.15;
+    color: var(--forest);
+
+    margin: 0 0 12px;
+}
+
+
+.booking-intro p {
+    font-size: 14px;
+    line-height: 1.65;
+
+    color: #536157;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   CONTACT OPTIONS
+   ========================================= */
+
+.booking-contact {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--sand);
+}
+
+
+.booking-contact-card {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 15px;
+
+    background: var(--cream);
+    color: var(--forest);
+
+    border: 1px solid var(--sand);
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.booking-contact-card:hover {
+    background: #ffffff;
+    border-color: var(--forest);
+}
+
+
+/* CONTACT ICONS */
+
+.booking-contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    color: var(--forest);
+
+    border: 1px solid rgba(35, 61, 50, 0.25);
+    border-radius: 6px;
+}
+
+
+.booking-contact-icon svg {
+    width: 21px;
+    height: 21px;
+
+    stroke-width: 1.7;
+}
+
+
+/* CONTACT TEXT */
+
+.booking-contact-text {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.booking-contact-text strong {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 1.3;
+}
+
+
+.booking-contact-text span {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 13px;
+    color: #536157;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ARROW */
+
+.booking-contact-arrow {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: var(--forest);
+}
+
+
+/* =========================================
+   MODAL FOOTER
+   ========================================= */
+
+.booking-modal-footer {
+    text-align: center;
+}
+
+
+.booking-dismiss {
+    display: block;
+
+    width: 100%;
+
+    padding: 12px 20px;
+
+    background: var(--red);
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+
+.booking-dismiss:hover {
+    background: #7e3328;
+}
+
+
+.booking-modal-footer p {
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #68736b;
+
+    margin: 15px 0 0;
+}
+
+
+/* =========================================
+   HEADER BOOKING BUTTON
+   ========================================= */
+
+.site-header button.header-booking {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    background: var(--red);
+    color: white;
+
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+
+.site-header button.header-booking:hover {
+    background: #7e3328;
+}
+
+
+/* =========================================
+   ANIMATION
+   ========================================= */
+
+@keyframes bookingFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT BOOKING POPUP
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .booking-modal {
+        width: calc(100% - 24px);
+        border-radius: 10px;
+    }
+
+    .booking-modal-content {
+        padding: 25px 18px 20px;
+    }
+
+    .booking-main-icon {
+        width: 46px;
+        height: 46px;
+        margin-bottom: 12px;
+    }
+
+    .booking-main-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .booking-intro {
+        margin-bottom: 16px;
+    }
+
+    .booking-intro h2 {
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+
+    .booking-intro p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .booking-contact {
+        gap: 9px;
+        padding: 15px 0;
+    }
+
+    .booking-contact-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .booking-contact-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .booking-contact-text strong {
+        font-size: 17px;
+    }
+
+    .booking-contact-text span {
+        font-size: 12px;
+    }
+
+    .booking-dismiss {
+        padding: 11px 15px;
+        font-size: 15px;
+    }
+
+    .booking-modal-footer p {
+        font-size: 11px;
+        margin-top: 12px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .booking-modal[open] {
+        animation: none;
+    }
+
+    .booking-contact-card {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   STICKY HEADER — ALL DEVICES
+   ========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: var(--forest);
+}
+
+
+/* MOBILE — COMPACT STICKY HEADER */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-container {
+        padding: 8px 4%;
+        gap: 8px;
+    }
+
+    .site-header .brand {
+        font-size: 25px;
+    }
+
+    .brand-symbol {
+        width: 32px;
+        height: 32px;
+    }
+
+    .site-header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
+
+    .site-header nav a {
+        font-size: 15px;
+    }
+
+    .site-header .header-booking {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .header-booking svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    html {
+        scroll-padding-top: 120px;
+    }
+
+}
+
+
+/* SMALL PHONES */
+
+@media (max-width: 400px) {
+
+    .site-header .brand {
+        font-size: 23px;
+    }
+
+    .site-header nav {
+        gap: 8px 10px;
+    }
+
+    .site-header nav a {
+        font-size: 14px;
+    }
+
+    .site-header .header-booking {
+        font-size: 13px;
+        padding: 7px 10px;
+    }
+
+}
+
+/* =========================================
+   CABIN PHOTO GALLERY
+   ========================================= */
+
+.gallery-section .eyebrow {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+
+.gallery-section h2 {
+    margin-bottom: 15px;
+}
+
+
+.gallery-description {
+    max-width: 650px;
+
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin: 0 0 28px;
+}
+
+
+/* =========================================
+   GALLERY GRID
+   ========================================= */
+
+.cabin-gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+
+/* INDIVIDUAL IMAGE */
+
+.gallery-item {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--forest-light);
+
+    border: none;
+    border-radius: 5px;
+
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+
+.gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.3s ease;
+}
+
+
+.gallery-item:hover {
+    background: var(--forest-light);
+}
+
+
+.gallery-item:hover img {
+    transform: scale(1.045);
+    filter: brightness(0.92);
+}
+
+
+/* =========================================
+   EXPAND ICON
+   ========================================= */
+
+.gallery-expand {
+    position: absolute;
+
+    right: 12px;
+    bottom: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: rgba(23, 43, 35, 0.8);
+    color: var(--linen);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+
+.gallery-expand svg {
+    width: 18px;
+    height: 18px;
+
+    stroke-width: 1.7;
+}
+
+
+.gallery-item:hover .gallery-expand,
+.gallery-item:focus-visible .gallery-expand {
+    opacity: 1;
+}
+
+
+/* GALLERY INFORMATION */
+
+.gallery-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+    color: #68736b;
+    font-size: 12px;
+}
+
+
+.gallery-hint svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* =========================================
+   FULLSCREEN LIGHTBOX
+   ========================================= */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: rgba(14, 24, 19, 0.97);
+    color: var(--linen);
+
+    border: none;
+
+    overflow: hidden;
+}
+
+
+.gallery-lightbox::backdrop {
+    background: rgba(14, 24, 19, 0.95);
+}
+
+
+.gallery-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: galleryFadeIn 0.2s ease;
+}
+
+
+/* =========================================
+   LIGHTBOX TOOLBAR
+   ========================================= */
+
+.lightbox-toolbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 25px;
+
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.45),
+        transparent
+    );
+}
+
+
+#galleryCounter {
+    font-size: 14px;
+    color: var(--linen);
+}
+
+
+/* CLOSE BUTTON */
+
+.lightbox-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+
+.lightbox-close:hover {
+    background: var(--red);
+}
+
+
+.lightbox-close svg {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* =========================================
+   ACTIVE IMAGE
+   ========================================= */
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 85%;
+    max-height: 85dvh;
+
+    gap: 15px;
+
+    pointer-events: none;
+}
+
+
+.lightbox-content img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 76dvh;
+
+    object-fit: contain;
+
+    border-radius: 3px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+
+    pointer-events: auto;
+}
+
+
+.lightbox-caption {
+    font-family: Georgia, serif;
+    font-size: 17px;
+
+    color: var(--linen);
+    text-align: center;
+}
+
+
+/* =========================================
+   LIGHTBOX NAVIGATION
+   ========================================= */
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+}
+
+
+.lightbox-nav[hidden] {
+    display: none;
+}
+
+
+.lightbox-nav:hover {
+    background: var(--red);
+}
+
+
+.lightbox-nav svg {
+    width: 26px;
+    height: 26px;
+}
+
+
+.lightbox-prev {
+    left: 20px;
+}
+
+
+.lightbox-next {
+    right: 20px;
+}
+
+
+/* =========================================
+   ANIMATION
+   ========================================= */
+
+@keyframes galleryFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .cabin-gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .gallery-expand {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT PHOTO GALLERY
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .gallery-section h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .gallery-description {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .cabin-gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 6px;
+    }
+
+    .gallery-item {
+        aspect-ratio: 4 / 3;
+        border-radius: 3px;
+    }
+
+    .gallery-expand {
+        width: 25px;
+        height: 25px;
+
+        right: 6px;
+        bottom: 6px;
+    }
+
+    .gallery-expand svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .gallery-hint {
+        font-size: 10px;
+        margin-top: 12px;
+    }
+
+    .gallery-hint svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .lightbox-toolbar {
+        padding: 12px 15px;
+    }
+
+    .lightbox-close {
+        width: 38px;
+        height: 38px;
+    }
+
+    .lightbox-content {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .lightbox-content img {
+        max-width: 100%;
+        max-height: 75dvh;
+        border-radius: 0;
+    }
+
+    .lightbox-nav {
+        width: 34px;
+        height: 34px;
+
+        background: rgba(23, 43, 35, 0.8);
+    }
+
+    .lightbox-nav svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+
+    .lightbox-caption {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-lightbox[open] {
+        animation: none;
+    }
+
+    .gallery-item:hover img {
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   RYGGENHUSET — PHOTO SLIDESHOW
+   ========================================= */
+
+.gallery-section .eyebrow {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.gallery-section h2 {
+    margin-bottom: 15px;
+}
+
+.gallery-description {
+    max-width: 700px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0 0 25px;
+}
+
+
+/* =========================================
+   SLIDESHOW CONTAINER
+   ========================================= */
+
+.cabin-slideshow {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* MAIN IMAGE AREA */
+
+.slideshow-stage {
+    position: relative;
+
+    width: 100%;
+    height: clamp(280px, 42vw, 480px);
+
+    background: var(--forest-dark);
+    border-radius: 6px;
+
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: pan-y;
+}
+
+
+/* =========================================
+   INDIVIDUAL SLIDES
+   ========================================= */
+
+.slideshow-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.slideshow-slide.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* IMAGE BUTTON */
+
+.slideshow-image-button {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+
+    cursor: zoom-in;
+}
+
+.slideshow-image-button:hover {
+    background: transparent;
+}
+
+.slideshow-image-button img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================
+   SLIDESHOW NAVIGATION ARROWS
+   ========================================= */
+
+.slideshow-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    color: white;
+    background: rgba(23, 43, 35, 0.75);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    cursor: pointer;
+}
+
+.slideshow-arrow:hover {
+    background: var(--forest);
+}
+
+.slideshow-arrow svg {
+    width: 25px;
+    height: 25px;
+
+    stroke-width: 1.8;
+}
+
+.slideshow-prev {
+    left: 15px;
+}
+
+.slideshow-next {
+    right: 15px;
+}
+
+
+/* =========================================
+   FULLSCREEN BUTTON
+   ========================================= */
+
+.slideshow-expand {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    background: rgba(23, 43, 35, 0.75);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.slideshow-expand:hover {
+    background: var(--forest);
+}
+
+.slideshow-expand svg {
+    width: 21px;
+    height: 21px;
+}
+
+
+/* =========================================
+   IMAGE COUNTER
+   ========================================= */
+
+.slideshow-counter {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    padding: 8px 13px;
+
+    background: rgba(23, 43, 35, 0.8);
+    color: white;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+    line-height: 1.4;
+
+    pointer-events: none;
+}
+
+.slideshow-counter svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =========================================
+   THUMBNAIL STRIP
+   ========================================= */
+
+.slideshow-thumbnails {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 10px 0 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--forest) var(--sand);
+}
+
+
+.slideshow-thumbnail {
+    display: block;
+
+    flex: 0 0 90px;
+    width: 90px;
+    height: 65px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: var(--forest-light);
+
+    border: 2px solid transparent;
+    border-radius: 4px;
+
+    opacity: 0.65;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.slideshow-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.slideshow-thumbnail:hover {
+    opacity: 1;
+    background: var(--forest-light);
+}
+
+.slideshow-thumbnail.active {
+    opacity: 1;
+    border-color: var(--red);
+}
+
+
+/* =========================================
+   SLIDESHOW FOOTER
+   ========================================= */
+
+.slideshow-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 15px;
+}
+
+.slideshow-information {
+    color: #536157;
+    font-size: 13px;
+}
+
+
+/* VIEW ALL IMAGES BUTTON */
+
+.slideshow-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+    padding: 12px 20px;
+
+    background: var(--red);
+    color: white;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    border: 0;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.slideshow-open:hover {
+    background: var(--red-hover, #7e3328);
+}
+
+.slideshow-open svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* =========================================
+   FULLSCREEN LIGHTBOX COMPATIBILITY
+   ========================================= */
+
+.gallery-lightbox:not([open]) {
+    display: none;
+}
+
+.gallery-lightbox[open] {
+    display: flex;
+}
+
+.lightbox-nav[hidden] {
+    display: none;
+}
+
+.lightbox-content img {
+    touch-action: pan-y;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .slideshow-stage {
+        height: clamp(260px, 52vw, 420px);
+    }
+
+    .slideshow-thumbnail {
+        flex-basis: 80px;
+        width: 80px;
+        height: 58px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT SLIDESHOW
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .gallery-section h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .gallery-description {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .slideshow-stage {
+        height: auto;
+        aspect-ratio: 4 / 3;
+        border-radius: 4px;
+    }
+
+    .slideshow-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .slideshow-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .slideshow-prev {
+        left: 7px;
+    }
+
+    .slideshow-next {
+        right: 7px;
+    }
+
+    .slideshow-expand {
+        width: 32px;
+        height: 32px;
+
+        top: 8px;
+        right: 8px;
+    }
+
+    .slideshow-expand svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .slideshow-counter {
+        bottom: 8px;
+        left: 8px;
+
+        padding: 5px 8px;
+
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .slideshow-counter svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .slideshow-thumbnails {
+        gap: 5px;
+        padding: 7px 0 5px;
+    }
+
+    .slideshow-thumbnail {
+        flex-basis: 58px;
+
+        width: 58px;
+        height: 43px;
+
+        border-radius: 3px;
+    }
+
+    .slideshow-footer {
+        gap: 8px;
+        padding-top: 10px;
+    }
+
+    .slideshow-information {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .slideshow-open {
+        font-size: 13px;
+        padding: 9px 12px;
+        gap: 6px;
+
+        flex-shrink: 0;
+    }
+
+    .slideshow-open svg {
+        width: 14px;
+        height: 14px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slideshow-slide,
+    .slideshow-thumbnail {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   GLOBAL WEBSITE — RED WOOD BACKGROUND
+   ========================================= */
+
+html {
+    background-color: #963f32;
+}
+
+body {
+    margin: 0;
+
+    background-color: #963f32;
+    background-image: url('../images/vägg.jpg');
+
+    background-size: 1200px auto;
+    background-position: center top;
+    background-repeat: repeat;
+    background-attachment: fixed;
+
+    color: var(--ink);
+}
+
+
+/* =========================================
+   CONTENT SECTIONS
+   ========================================= */
+
+.section {
+    background: rgba(245, 241, 232, 0.96);
+
+    max-width: 1200px;
+    width: 92%;
+
+    margin: 25px auto;
+    padding: 45px 4%;
+
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   DARK SECTIONS
+   ========================================= */
+
+.section.dark {
+    background: var(--forest);
+    color: var(--linen);
+}
+
+
+/* =========================================
+   HEADER, HERO & FOOTER
+   ========================================= */
+
+.site-header {
+    background: var(--forest);
+}
+
+.hero {
+    background-color: var(--forest);
+}
+
+footer.site-footer {
+    background: var(--forest);
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   GALLERY
+   ========================================= */
+
+.gallery-section {
+    background: rgba(245, 241, 232, 0.96);
+    color: var(--ink);
+}
+
+.gallery-section::before {
+    display: none;
+}
+
+.gallery-section h2 {
+    color: var(--forest);
+}
+
+.gallery-section .eyebrow {
+    color: var(--red);
+}
+
+.gallery-section .gallery-description {
+    color: var(--ink);
+}
+
+.cabin-slideshow {
+    background: transparent;
+    padding: 0;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.slideshow-information {
+    color: var(--forest);
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    body {
+        background-size: 900px auto;
+        background-attachment: scroll;
+    }
+
+    .section {
+        width: 94%;
+        margin: 18px auto;
+        padding: 30px 4%;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        background-size: 650px auto;
+        background-attachment: scroll;
+    }
+
+    .section {
+        width: calc(100% - 16px);
+
+        margin: 10px auto;
+        padding: 22px 14px;
+
+        border-radius: 3px;
+    }
+
+    footer.site-footer {
+        margin-top: 10px;
+    }
+
+}
+
+/* =========================================
+   ACTIVITIES — FOREST GREEN BACKGROUND
+   ========================================= */
+
+#upplevelser,
+#upplevelser.section {
+    background: var(--forest);
+    color: var(--linen);
+}
+
+/* HEADINGS */
+
+#upplevelser h2,
+#upplevelser h3,
+#upplevelser .eyebrow {
+    color: var(--linen);
+}
+
+/* DESCRIPTION TEXT */
+
+#upplevelser p {
+    color: var(--muted);
+}
+
+/* ACTIVITY CARDS */
+
+#upplevelser .activity-card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#upplevelser .activity-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.30);
+}
+
+/* LINKS AND METADATA */
+
+#upplevelser .activity-meta,
+#upplevelser .activity-content a,
+#upplevelser .activity-link {
+    color: var(--linen);
+}
+
+/* =========================================
+   CLEAN GALLERY — WITHOUT THUMBNAIL STRIP
+   ========================================= */
+
+.slideshow-thumbnails {
+    display: none !important;
+}
+
+.slideshow-footer {
+    display: none;
+}
+
+.cabin-slideshow {
+    padding: 0;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.slideshow-stage {
+    margin: 0;
+    border-radius: 6px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .slideshow-stage {
+        aspect-ratio: 4 / 3;
+        height: auto;
+        border-radius: 4px;
+    }
+
+}
+
+/* =========================================
+   RYGGENHUSET — HOUSE & GALLERY
+   ========================================= */
+
+.house-gallery {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+
+    gap: 40px;
+
+    background: var(--linen);
+    color: var(--ink);
+}
+
+
+/* NAVIGATION ANCHOR */
+
+.house-gallery-anchor {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HOUSE DESCRIPTION
+   ========================================= */
+
+.house-gallery-copy {
+    min-width: 0;
+}
+
+.house-gallery-copy .eyebrow {
+    color: var(--red);
+
+    font-size: 12px;
+    letter-spacing: 0.15em;
+
+    margin-bottom: 12px;
+}
+
+.house-gallery-copy h2 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+
+    color: var(--forest);
+
+    margin: 0 0 20px;
+}
+
+.house-gallery-copy p {
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: var(--ink);
+
+    margin: 0 0 20px;
+}
+
+
+/* =========================================
+   AMENITIES
+   ========================================= */
+
+.house-gallery .amenities {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 8px 15px;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.house-gallery .amenities li {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.house-gallery .amenities li::before {
+    content: '✓ ';
+
+    color: var(--forest);
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   GALLERY CONTAINER
+   ========================================= */
+
+.house-gallery-media {
+    width: 100%;
+    min-width: 0;
+}
+
+.house-gallery .cabin-slideshow {
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border-radius: 0;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+
+/* FALLBACK IMAGE */
+
+.house-fallback-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    border-radius: 5px;
+}
+
+.house-fallback-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =========================================
+   MAIN SLIDESHOW
+   ========================================= */
+
+.house-gallery .slideshow-stage {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 3;
+
+    background: var(--forest-dark);
+
+    border-radius: 5px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    touch-action: pan-y;
+}
+
+
+/* =========================================
+   INDIVIDUAL SLIDES
+   ========================================= */
+
+.slideshow-slide {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.slideshow-slide.active {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* IMAGE BUTTON */
+
+.slideshow-image-button {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    cursor: zoom-in;
+}
+
+.slideshow-image-button:hover {
+    background: transparent;
+}
+
+.slideshow-image-button img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================
+   SLIDESHOW ARROWS
+   ========================================= */
+
+.slideshow-arrow {
+    position: absolute;
+
+    top: 50%;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    background: rgba(23, 43, 35, 0.75);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+}
+
+.slideshow-arrow:hover {
+    background: var(--forest);
+}
+
+.slideshow-arrow svg {
+    width: 24px;
+    height: 24px;
+
+    stroke-width: 1.8;
+}
+
+.slideshow-prev {
+    left: 12px;
+}
+
+.slideshow-next {
+    right: 12px;
+}
+
+
+/* =========================================
+   FULLSCREEN BUTTON
+   ========================================= */
+
+.slideshow-expand {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    background: rgba(23, 43, 35, 0.75);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.slideshow-expand:hover {
+    background: var(--forest);
+}
+
+.slideshow-expand svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* =========================================
+   IMAGE COUNTER
+   ========================================= */
+
+.slideshow-counter {
+    position: absolute;
+
+    bottom: 12px;
+    left: 12px;
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 6px 10px;
+
+    background: rgba(23, 43, 35, 0.8);
+    color: white;
+
+    border-radius: 4px;
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    pointer-events: none;
+}
+
+.slideshow-counter svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* =========================================
+   GALLERY INFORMATION
+   ========================================= */
+
+.house-gallery-hint {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 10px;
+
+    color: #68736b;
+    font-size: 12px;
+
+    text-align: center;
+}
+
+.house-gallery-hint svg {
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+}
+
+
+/* REMOVE OLD THUMBNAIL STRIP */
+
+.house-gallery .slideshow-thumbnails,
+.house-gallery .slideshow-footer {
+    display: none !important;
+}
+
+
+/* =========================================
+   FULLSCREEN LIGHTBOX
+   ========================================= */
+
+.gallery-lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: rgba(14, 24, 19, 0.98);
+    color: var(--linen);
+
+    border: none;
+
+    overflow: hidden;
+}
+
+.gallery-lightbox:not([open]) {
+    display: none;
+}
+
+.gallery-lightbox[open] {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    animation: houseGalleryFadeIn 0.2s ease;
+}
+
+.gallery-lightbox::backdrop {
+    background: rgba(14, 24, 19, 0.98);
+}
+
+
+/* =========================================
+   LIGHTBOX TOOLBAR
+   ========================================= */
+
+.lightbox-toolbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 25px;
+
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.4),
+        transparent
+    );
+}
+
+#galleryCounter {
+    color: var(--linen);
+
+    font-size: 14px;
+}
+
+
+/* CLOSE BUTTON */
+
+.lightbox-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    background: var(--red);
+}
+
+.lightbox-close svg {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* =========================================
+   FULLSCREEN IMAGE
+   ========================================= */
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 85%;
+
+    max-height: 85vh;
+    max-height: 85dvh;
+
+    gap: 12px;
+
+    pointer-events: none;
+}
+
+.lightbox-content img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+
+    max-height: 76vh;
+    max-height: 76dvh;
+
+    object-fit: contain;
+
+    border-radius: 3px;
+
+    pointer-events: auto;
+
+    touch-action: pan-y;
+}
+
+.lightbox-caption {
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    color: var(--linen);
+
+    text-align: center;
+}
+
+
+/* =========================================
+   FULLSCREEN NAVIGATION
+   ========================================= */
+
+.lightbox-nav {
+    position: absolute;
+
+    top: 50%;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+}
+
+.lightbox-nav[hidden] {
+    display: none;
+}
+
+.lightbox-nav:hover {
+    background: var(--red);
+}
+
+.lightbox-nav svg {
+    width: 26px;
+    height: 26px;
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+
+/* =========================================
+   ANIMATION
+   ========================================= */
+
+@keyframes houseGalleryFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .house-gallery {
+        gap: 25px;
+    }
+
+    .house-gallery-copy h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .house-gallery-copy p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .house-gallery .amenities li {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT LAYOUT
+   ========================================= */
+
+@media (max-width: 720px) {
+
+    .house-gallery {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 18px;
+    }
+
+
+    /* TEXT ABOVE GALLERY */
+
+    .house-gallery-copy {
+        order: -1;
+    }
+
+
+    .house-gallery-copy .eyebrow {
+        font-size: 10px;
+
+        margin-bottom: 7px;
+    }
+
+    .house-gallery-copy h2 {
+        font-size: 28px;
+
+        margin-bottom: 12px;
+    }
+
+    .house-gallery-copy p {
+        font-size: 14px;
+        line-height: 1.6;
+
+        margin-bottom: 14px;
+    }
+
+    .house-gallery .amenities {
+        gap: 6px 10px;
+    }
+
+    .house-gallery .amenities li {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONE GALLERY
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .house-gallery {
+        gap: 15px;
+    }
+
+    .house-gallery .slideshow-stage {
+        aspect-ratio: 4 / 3;
+
+        border-radius: 4px;
+    }
+
+
+    /* SLIDESHOW ARROWS */
+
+    .slideshow-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .slideshow-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .slideshow-prev {
+        left: 7px;
+    }
+
+    .slideshow-next {
+        right: 7px;
+    }
+
+
+    /* EXPAND BUTTON */
+
+    .slideshow-expand {
+        width: 30px;
+        height: 30px;
+
+        top: 7px;
+        right: 7px;
+    }
+
+    .slideshow-expand svg {
+        width: 16px;
+        height: 16px;
+    }
+
+
+    /* IMAGE COUNTER */
+
+    .slideshow-counter {
+        bottom: 7px;
+        left: 7px;
+
+        padding: 5px 8px;
+
+        font-size: 11px;
+
+        gap: 5px;
+    }
+
+    .slideshow-counter svg {
+        width: 13px;
+        height: 13px;
+    }
+
+
+    /* GALLERY HINT */
+
+    .house-gallery-hint {
+        font-size: 11px;
+
+        margin-top: 8px;
+    }
+
+
+    /* FULLSCREEN GALLERY */
+
+    .lightbox-toolbar {
+        padding: 12px 15px;
+    }
+
+    .lightbox-close {
+        width: 38px;
+        height: 38px;
+    }
+
+    .lightbox-content {
+        width: 100%;
+    }
+
+    .lightbox-content img {
+        max-width: 100%;
+
+        max-height: 75vh;
+        max-height: 75dvh;
+
+        border-radius: 0;
+    }
+
+    .lightbox-nav {
+        width: 36px;
+        height: 36px;
+
+        background: rgba(23, 43, 35, 0.8);
+    }
+
+    .lightbox-nav svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+
+    .lightbox-caption {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
+
+@media (max-width: 400px) {
+
+    .house-gallery {
+        gap: 12px;
+    }
+
+    .house-gallery-copy h2 {
+        font-size: 25px;
+    }
+
+    .house-gallery-copy p {
+        font-size: 13px;
+    }
+
+    .house-gallery .amenities li {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   REMOVE KURBITS DECORATIONS
+   ========================================= */
+
+.section h2::after,
+.cabin-facilities h2::after,
+.tile::after,
+.footer-brand::after,
+.booking-intro h2::after,
+.section:not(.dark):not(#upplevelser)::before {
+    display: none;
+    content: none;
+}
+
+.hero-decoration {
+    width: 65px;
+    height: 3px;
+
+    margin-bottom: 22px;
+
+    background: var(--linen);
+
+    filter: none;
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+
+    .hero-decoration {
+        width: 36px;
+        height: 2px;
+
+        margin-bottom: 10px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slideshow-slide {
+        transition: none;
+    }
+
+    .gallery-lightbox[open] {
+        animation: none;
+    }
+
+}
+
+/* =========================================
+   STUGANS FACILITETER — COMPACT DESIGN
+   ========================================= */
+
+.cabin-facilities {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 18px 16px;
+
+    background: var(--linen);
+    color: var(--forest-dark);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+
+/* HEADING */
+
+.cabin-facilities h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(22px, 2.2vw, 28px);
+
+    line-height: 1.15;
+    letter-spacing: normal;
+
+    color: var(--forest-dark);
+
+    margin: 0 0 16px;
+}
+
+
+/* FACILITIES GRID */
+
+.facilities-grid {
+    display: grid;
+
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    column-gap: 6px;
+    row-gap: 12px;
+
+    align-items: start;
+}
+
+
+/* INDIVIDUAL FACILITIES */
+
+.facility {
+    grid-column: span 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    text-align: center;
+}
+
+.facility:nth-child(n+9) {
+    grid-column: span 4;
+}
+
+
+/* ICON CONTAINER */
+
+.facility-icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    margin-bottom: 5px;
+
+    color: var(--forest-dark);
+
+    background: transparent;
+
+    border: 1px solid rgba(23, 43, 35, 0.65);
+    border-radius: 5px;
+}
+
+
+/* ICON SIZE */
+
+.facility-icon > svg {
+    width: 22px;
+    height: 22px;
+
+    stroke-width: 1.6;
+}
+
+
+/* FACILITY TEXT */
+
+.facility > span {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.25;
+
+    color: var(--forest-dark);
+}
+
+
+/* FIREWOOD CHECKMARK */
+
+.facility-check {
+    width: 15px;
+    height: 15px;
+
+    right: -4px;
+    bottom: -4px;
+
+    background: var(--forest-dark);
+    color: var(--linen);
+
+    border: 2px solid var(--linen);
+}
+
+.facility-check svg {
+    width: 9px;
+    height: 9px;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .cabin-facilities {
+        max-width: 100%;
+
+        padding: 16px;
+
+        border-radius: 6px;
+    }
+
+    .cabin-facilities h2 {
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+
+    .facilities-grid {
+        row-gap: 12px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — EXTRA COMPACT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .cabin-facilities {
+        padding: 12px 10px;
+        border-radius: 4px;
+    }
+
+    .cabin-facilities h2 {
+        font-size: 21px;
+        font-weight: 400;
+
+        margin-bottom: 12px;
+    }
+
+    .facilities-grid {
+        column-gap: 4px;
+        row-gap: 10px;
+    }
+
+    .facility-icon {
+        width: 30px;
+        height: 30px;
+
+        margin-bottom: 4px;
+
+        border-radius: 4px;
+    }
+
+    .facility-icon > svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .facility > span {
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .cabin-facilities {
+        padding: 10px 8px;
+    }
+
+    .cabin-facilities h2 {
+        font-size: 19px;
+    }
+
+    .facility > span {
+        font-size: 10px;
+    }
+
+}
+
+/* =========================================
+   HERO — UNIFORM DARK FOREST GREEN OVERLAY
+   ========================================= */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(23, 43, 35, 0.90);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* REMOVE ADDITIONAL IMAGE SHADING */
+
+.hero-background {
+    filter: none;
+}
+
+/* DARK FOREST GREEN BAR BELOW HERO */
+
+.hero {
+    border-bottom: 12px solid var(--forest-dark);
+}
+
+@media (max-width: 600px) {
+    .hero {
+        border-bottom-width: 8px;
+    }
+}
+
+/* =========================================
+   RYGGENHUSET — PRICES & ACCOMMODATION
+   ========================================= */
+
+.pricing-section {
+    background: var(--linen);
+    color: var(--forest-dark);
+}
+
+
+/* =========================================
+   SECTION HEADING
+   ========================================= */
+
+.pricing-heading {
+    max-width: 700px;
+    margin: 0 auto 30px;
+
+    text-align: center;
+}
+
+.pricing-heading .eyebrow {
+    color: var(--red);
+
+    font-size: 11px;
+    letter-spacing: 0.18em;
+
+    margin-bottom: 12px;
+}
+
+.pricing-heading h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(30px, 3.5vw, 46px);
+
+    color: var(--forest-dark);
+
+    margin: 0 0 12px;
+}
+
+.pricing-heading p {
+    color: #68736b;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   PRICING GRID
+   ========================================= */
+
+.pricing-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+/* =========================================
+   PRICING CARDS
+   ========================================= */
+
+.pricing-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 28px 20px;
+
+    background: var(--cream);
+    color: var(--forest-dark);
+
+    border: 1px solid var(--sand);
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+
+/* FEATURED HIGH SEASON CARD */
+
+.pricing-card.pricing-featured {
+    background: var(--forest-dark);
+    color: var(--linen);
+
+    border-color: var(--forest-dark);
+}
+
+
+/* CATEGORY */
+
+.pricing-category {
+    font-size: 10px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+
+    opacity: 0.75;
+
+    margin-bottom: 10px;
+}
+
+
+/* CARD HEADING */
+
+.pricing-card h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 2.5vw, 33px);
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    color: inherit;
+
+    margin: 0;
+}
+
+
+/* DIVIDER */
+
+.pricing-divider {
+    width: 100%;
+    height: 1px;
+
+    background: var(--sand);
+
+    margin: 18px 0;
+}
+
+.pricing-featured .pricing-divider {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* PRICE */
+
+.pricing-amount {
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    color: inherit;
+}
+
+
+/* PRICE UNIT */
+
+.pricing-unit {
+    font-size: 13px;
+
+    opacity: 0.75;
+
+    margin-top: 6px;
+}
+
+
+/* SEASON INFORMATION */
+
+.pricing-period {
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+.pricing-detail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    font-size: 12px;
+
+    opacity: 0.8;
+}
+
+.pricing-detail svg {
+    width: 15px;
+    height: 15px;
+
+    stroke-width: 1.6;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RENTAL INFORMATION
+   ========================================= */
+
+.pricing-information {
+    margin-top: 35px;
+}
+
+.pricing-information > h3 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+
+    color: var(--forest-dark);
+
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--sand);
+}
+
+
+/* INFORMATION GRID */
+
+.rental-information-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 25px 22px;
+}
+
+
+/* INDIVIDUAL INFORMATION ITEM */
+
+.rental-information-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+
+/* ICON */
+
+.rental-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    color: var(--forest-dark);
+
+    border: 1px solid rgba(23, 43, 35, 0.25);
+    border-radius: 5px;
+}
+
+.rental-icon svg {
+    width: 20px;
+    height: 20px;
+
+    stroke-width: 1.6;
+}
+
+
+/* INFORMATION TITLE */
+
+.rental-information-item h4 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    color: var(--forest-dark);
+
+    margin: 0 0 5px;
+}
+
+
+/* INFORMATION DESCRIPTION */
+
+.rental-information-item p {
+    color: #536157;
+
+    font-size: 12px;
+    line-height: 1.65;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   ADDITIONAL INFORMATION
+   ========================================= */
+
+.pricing-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    margin-top: 28px;
+    padding: 18px 20px;
+
+    background: #eae4d8;
+
+    border-left: 3px solid var(--forest-dark);
+    border-radius: 3px;
+}
+
+.pricing-notice-icon {
+    color: var(--forest-dark);
+
+    flex-shrink: 0;
+}
+
+.pricing-notice-icon svg {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    stroke-width: 1.7;
+}
+
+.pricing-notice h4 {
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    color: var(--forest-dark);
+
+    margin: 0 0 5px;
+}
+
+.pricing-notice p {
+    color: #536157;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   BOOKING AREA
+   ========================================= */
+
+.pricing-booking {
+    margin-top: 30px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid var(--sand);
+
+    text-align: center;
+}
+
+.pricing-booking h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+
+    color: var(--forest-dark);
+
+    margin: 0 0 10px;
+}
+
+.pricing-booking p {
+    max-width: 450px;
+
+    margin: 0 auto 18px;
+
+    color: #536157;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* BOOKING BUTTON */
+
+.pricing-booking-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 22px;
+
+    background: var(--red);
+    color: white;
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.pricing-booking-button:hover {
+    background: var(--red-hover);
+}
+
+.pricing-booking-button svg {
+    width: 19px;
+    height: 19px;
+
+    stroke-width: 1.7;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .pricing-grid {
+        gap: 12px;
+    }
+
+    .pricing-card {
+        padding: 24px 12px;
+    }
+
+    .rental-information-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 22px 18px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT DESIGN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .pricing-heading {
+        margin-bottom: 18px;
+    }
+
+    .pricing-heading .eyebrow {
+        font-size: 9px;
+        margin-bottom: 7px;
+    }
+
+    .pricing-heading h2 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .pricing-heading p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+
+    /* KEEP ALL THREE PRICES SIDE BY SIDE */
+
+    .pricing-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 5px;
+    }
+
+    .pricing-card {
+        padding: 14px 5px;
+
+        border-radius: 3px;
+    }
+
+    .pricing-category {
+        font-size: 7px;
+        letter-spacing: 0.06em;
+
+        margin-bottom: 8px;
+    }
+
+    .pricing-card h3 {
+        font-size: 17px;
+    }
+
+    .pricing-amount {
+        font-size: clamp(15px, 4.7vw, 24px);
+
+        overflow-wrap: anywhere;
+    }
+
+    .pricing-unit {
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    .pricing-divider {
+        margin: 12px 0;
+    }
+
+    .pricing-period {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .pricing-detail {
+        font-size: 9px;
+        gap: 3px;
+    }
+
+    .pricing-detail svg {
+        display: none;
+    }
+
+
+    /* RENTAL INFORMATION */
+
+    .pricing-information {
+        margin-top: 22px;
+    }
+
+    .pricing-information > h3 {
+        font-size: 21px;
+
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+
+    .rental-information-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 16px 10px;
+    }
+
+    .rental-information-item {
+        gap: 7px;
+    }
+
+    .rental-icon {
+        width: 27px;
+        height: 27px;
+
+        border-radius: 4px;
+    }
+
+    .rental-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .rental-information-item h4 {
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .rental-information-item p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+
+    /* ADDITIONAL INFORMATION */
+
+    .pricing-notice {
+        padding: 12px;
+
+        margin-top: 18px;
+
+        gap: 8px;
+    }
+
+    .pricing-notice-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .pricing-notice h4 {
+        font-size: 14px;
+    }
+
+    .pricing-notice p {
+        font-size: 11px;
+    }
+
+
+    /* BOOKING */
+
+    .pricing-booking {
+        margin-top: 20px;
+        padding-top: 18px;
+    }
+
+    .pricing-booking h3 {
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+
+    .pricing-booking p {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    .pricing-booking-button {
+        width: 100%;
+
+        padding: 12px 10px;
+
+        font-size: 14px;
+        gap: 7px;
+    }
+
+    .pricing-booking-button svg {
+        width: 17px;
+        height: 17px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .pricing-card h3 {
+        font-size: 15px;
+    }
+
+    .pricing-category {
+        font-size: 6.5px;
+    }
+
+    .pricing-detail {
+        font-size: 8px;
+    }
+
+    .rental-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================
+   HERO — CENTRED CONTENT & ALIGNED LAYOUT
+   ========================================= */
+
+.hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 380px;
+
+    padding: 35px 0;
+
+    background: var(--forest-dark);
+    color: var(--linen);
+}
+
+
+/* =========================================
+   CENTRED CONTENT CONTAINER
+   ========================================= */
+
+.hero-layout {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+    justify-items: center;
+
+    width: 92%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 0 4%;
+
+    gap: 40px;
+}
+
+
+/* =========================================
+   HERO INTRODUCTION
+   ========================================= */
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 550px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+/* LOCATION */
+
+.hero .eyebrow {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(12px, 1.3vw, 16px);
+
+    letter-spacing: 0.16em;
+
+    color: var(--linen);
+
+    margin: 0 0 15px;
+
+    text-align: center;
+}
+
+
+/* DECORATIVE LINE */
+
+.hero-decoration {
+    width: 55px;
+    height: 2px;
+
+    margin: 0 auto 18px;
+
+    background: var(--linen);
+}
+
+
+/* MAIN TITLE */
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(40px, 5vw, 70px);
+
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+
+    color: var(--linen);
+
+    margin: 0 0 20px;
+
+    text-align: center;
+}
+
+
+/* INTRODUCTION TEXT */
+
+.hero .hero-content p {
+    max-width: 480px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.7vw, 21px);
+
+    line-height: 1.6;
+
+    color: var(--linen);
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   CENTRED FACILITIES PANEL
+   ========================================= */
+
+.hero .cabin-facilities {
+    width: 100%;
+    max-width: 400px;
+
+    justify-self: center;
+
+    margin: 0 auto;
+    padding: 18px 16px;
+
+    background: var(--linen);
+    color: var(--forest-dark);
+
+    border-radius: 6px;
+
+    box-shadow: none;
+
+    text-align: center;
+}
+
+
+/* FACILITIES HEADING */
+
+.hero .cabin-facilities h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(22px, 2.2vw, 28px);
+
+    letter-spacing: normal;
+
+    margin: 0 0 16px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   UNIFORM FOREST GREEN OVERLAY
+   ========================================= */
+
+.hero-overlay {
+    background: rgba(23, 43, 35, 0.60);
+}
+
+.hero-background {
+    filter: none;
+}
+
+
+/* =========================================
+   DARK GREEN BAR BELOW HERO
+   ========================================= */
+
+.hero {
+    border-bottom: 12px solid var(--forest-dark);
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        padding: 30px 0;
+    }
+
+    .hero-layout {
+        width: 94%;
+
+        gap: 25px;
+        padding: 0 3%;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 5.5vw, 55px);
+    }
+
+    .hero .hero-content p {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE & SMALL TABLETS
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 0;
+        padding: 30px 0;
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 94%;
+        padding: 0 4%;
+
+        gap: 24px;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+    .hero .cabin-facilities {
+        max-width: 480px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 8vw, 60px);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT CENTRED LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 22px 0;
+        border-bottom-width: 8px;
+    }
+
+    .hero-layout {
+        width: calc(100% - 16px);
+
+        padding: 0 14px;
+
+        gap: 18px;
+    }
+
+    .hero .eyebrow {
+        font-size: 11px;
+
+        margin-bottom: 10px;
+    }
+
+    .hero-decoration {
+        width: 35px;
+        height: 2px;
+
+        margin-bottom: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 46px);
+
+        margin-bottom: 12px;
+    }
+
+    .hero .hero-content p {
+        font-size: 16px;
+        line-height: 1.5;
+
+        max-width: 340px;
+    }
+
+    .hero .cabin-facilities {
+        max-width: 100%;
+
+        padding: 12px 10px;
+
+        border-radius: 4px;
+    }
+
+    .hero .cabin-facilities h2 {
+        font-size: 21px;
+
+        margin-bottom: 12px;
+    }
+
+}
+
+/* =========================================
+   HERO — LARGE TITLE & GREEN OVERLAY
+   ========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+
+/* BACKGROUND PHOTOGRAPH */
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: none;
+
+    z-index: 0;
+}
+
+
+/* UNIFORM DARK FOREST GREEN OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(23, 43, 35, 0.80) !important;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* KEEP CONTENT ABOVE THE OVERLAY */
+
+.hero-layout {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* LARGE MAIN TITLE */
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(48px, 6.5vw, 100px);
+
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+
+    color: var(--linen);
+
+    margin: 0 0 22px;
+
+    text-align: center;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .hero h1 {
+        font-size: clamp(42px, 6.5vw, 75px);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero h1 {
+        font-size: clamp(36px, 10.5vw, 62px);
+        margin-bottom: 15px;
+    }
+
+}
+
+/* =========================================
+   HERO — SIMPLIFIED RIGHT-ALIGNED LAYOUT
+   ========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 340px;
+
+    padding: 30px 0;
+
+    background: var(--forest-dark);
+    border-bottom: 12px solid var(--forest-dark);
+}
+
+
+/* BACKGROUND PHOTOGRAPH */
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: none;
+
+    z-index: 0;
+}
+
+
+/* DARK FOREST GREEN OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(23, 43, 35, 0.60) !important;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+   ========================================= */
+
+.hero-layout {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        340px;
+
+    align-items: center;
+
+    width: 92%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    gap: 30px;
+}
+
+
+/* =========================================
+   HERO INTRODUCTION
+   ========================================= */
+
+.hero-content {
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.hero .eyebrow {
+    text-align: center;
+}
+
+.hero-decoration {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(45px, 6.5vw, 100px);
+
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+
+    color: var(--linen);
+
+    margin: 0 0 20px;
+
+    text-align: center;
+}
+
+.hero .hero-content p {
+    max-width: 500px;
+
+    margin: 0 auto;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(16px, 1.7vw, 21px);
+
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* =========================================
+   RIGHT-ALIGNED FACILITIES PANEL
+   ========================================= */
+
+.hero .cabin-facilities {
+    width: 100%;
+    max-width: 340px;
+
+    justify-self: end;
+
+    margin: 0;
+    padding: 18px 14px;
+
+    background: var(--linen);
+    color: var(--forest-dark);
+
+    border: 1px solid var(--sand);
+    border-radius: 5px;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    text-align: center;
+}
+
+
+/* FACILITIES HEADING */
+
+.hero .cabin-facilities h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: 24px;
+
+    line-height: 1.2;
+    letter-spacing: normal;
+
+    margin: 0 0 16px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   FACILITIES — FOUR COLUMNS, TWO ROWS
+   ========================================= */
+
+.facilities-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    column-gap: 6px;
+    row-gap: 14px;
+
+    align-items: start;
+}
+
+.facilities-grid .facility,
+.facilities-grid .facility:nth-child(n+9) {
+    grid-column: span 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    min-width: 0;
+
+    text-align: center;
+}
+
+
+/* ICONS */
+
+.facility-icon {
+    width: 34px;
+    height: 34px;
+
+    margin-bottom: 5px;
+
+    background: transparent;
+
+    color: var(--forest-dark);
+
+    border: 1px solid rgba(23, 43, 35, 0.55);
+    border-radius: 4px;
+}
+
+.facility-icon > svg {
+    width: 21px;
+    height: 21px;
+
+    stroke-width: 1.6;
+}
+
+
+/* FACILITY LABELS */
+
+.facility > span {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.25;
+
+    color: var(--forest-dark);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero-layout {
+        width: 94%;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            300px;
+
+        gap: 20px;
+    }
+
+    .hero .cabin-facilities {
+        max-width: 300px;
+
+        padding: 15px 10px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 6vw, 70px);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE & SMALL TABLETS
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 0;
+
+        padding: 28px 0;
+    }
+
+    .hero-layout {
+        width: 94%;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 22px;
+    }
+
+    .hero-content {
+        max-width: 600px;
+
+        margin: 0 auto;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 9vw, 75px);
+    }
+
+    .hero .cabin-facilities {
+        width: 100%;
+        max-width: 420px;
+
+        justify-self: center;
+
+        margin: 0 auto;
+    }
+
+}
+
+
+/* =========================================
+   COMPACT MOBILE DESIGN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 22px 0;
+
+        border-bottom-width: 8px;
+    }
+
+    .hero-layout {
+        width: calc(100% - 28px);
+
+        gap: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 11vw, 60px);
+
+        margin-bottom: 12px;
+    }
+
+    .hero .hero-content p {
+        font-size: 16px;
+
+        line-height: 1.5;
+    }
+
+    .hero .cabin-facilities {
+        max-width: 100%;
+
+        padding: 12px 10px;
+    }
+
+    .hero .cabin-facilities h2 {
+        font-size: 21px;
+
+        margin-bottom: 12px;
+    }
+
+    .facilities-grid {
+        column-gap: 4px;
+        row-gap: 10px;
+    }
+
+    .facility-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .facility-icon > svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .facility > span {
+        font-size: 11px;
+    }
+
+}
+
+/* =========================================
+   HERO — LEFT-ALIGNED INTRODUCTION
+   ========================================= */
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: center;
+    justify-self: start;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left;
+}
+
+
+/* LOCATION TEXT */
+
+.hero .eyebrow {
+    text-align: left;
+
+    margin: 0 0 15px;
+}
+
+
+/* DECORATIVE LINE */
+
+.hero-decoration {
+    width: 55px;
+    height: 2px;
+
+    margin: 0 0 18px;
+
+    background: var(--linen);
+}
+
+
+/* MAIN TITLE */
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+
+    font-size: clamp(45px, 6.5vw, 100px);
+
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+
+    color: var(--linen);
+
+    margin: 0 0 20px;
+
+    text-align: left;
+}
+
+
+/* INTRODUCTION TEXT */
+
+.hero .hero-content p {
+    max-width: 550px;
+
+    margin: 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.7vw, 21px);
+
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero h1 {
+        font-size: clamp(36px, 6vw, 70px);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — LEFT-ALIGNED INTRODUCTION
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .hero-content {
+        width: 100%;
+        max-width: none;
+
+        align-items: flex-start;
+
+        margin: 0;
+
+        text-align: left;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 9vw, 75px);
+    }
+
+}
+
+
+/* COMPACT MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero .eyebrow {
+        font-size: 11px;
+
+        margin-bottom: 10px;
+    }
+
+    .hero-decoration {
+        width: 35px;
+
+        margin-bottom: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 11vw, 60px);
+
+        margin-bottom: 12px;
+    }
+
+    .hero .hero-content p {
+        font-size: 16px;
+        line-height: 1.5;
+
+        max-width: 100%;
+    }
+
+}
+
+/* =========================================
+   HERO — PERMANENT DARK GREEN OVERLAY
+   ========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* BACKGROUND PHOTOGRAPH */
+
+.hero .hero-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: none;
+
+    z-index: 0;
+}
+
+/* DISABLE OLD OVERLAY */
+
+.hero .hero-overlay {
+    display: none !important;
+}
+
+/* PERMANENT GREEN OVERLAY */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(23, 43, 35, 0.90);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* KEEP ALL CONTENT ABOVE OVERLAY */
+
+.hero .hero-layout {
+    position: relative;
+    z-index: 2;
+}
+
+.hero .hero-background {
+    filter: contrast(1.35) saturate(1.15) brightness(1.00);
+}
+
+/* =========================================
+   RYGGENHUSET — COMPACT FOOTER
+   ========================================= */
+
+footer.site-footer {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 25px;
+    padding: 28px 4% 16px;
+
+    background: var(--forest-dark);
+    color: var(--linen);
+
+    border: none;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   FOOTER GRID
+   ========================================= */
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr)
+        minmax(0, 1fr)
+        minmax(0, 2.5fr);
+
+    align-items: start;
+
+    gap: 25px;
+
+    padding-bottom: 20px;
+}
+
+
+/* FOOTER COLUMNS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+
+    gap: 7px;
+}
+
+
+/* =========================================
+   BRAND & TYPOGRAPHY
+   ========================================= */
+
+.site-footer .footer-brand {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    color: var(--linen);
+
+    text-decoration: none;
+
+    margin: 0 0 6px;
+}
+
+.site-footer .footer-column h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    color: var(--linen);
+
+    margin: 0 0 8px;
+}
+
+.site-footer p {
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.65;
+
+    margin: 0 0 4px;
+}
+
+
+/* =========================================
+   FOOTER LINKS
+   ========================================= */
+
+.site-footer a,
+.site-footer .footer-text-button {
+    color: var(--muted);
+
+    font-family: inherit;
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover,
+.site-footer .footer-text-button:hover {
+    color: var(--linen);
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* CONTACT LINKS */
+
+.footer-contact-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+.footer-contact-link svg {
+    width: 14px;
+    height: 14px;
+
+    stroke-width: 1.6;
+
+    flex-shrink: 0;
+}
+
+
+/* TEXT BUTTON — BOOKING LINK */
+
+.site-footer .footer-text-button {
+    display: block;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    cursor: pointer;
+
+    text-align: left;
+}
+
+.site-footer .footer-text-button:hover {
+    background: transparent;
+}
+
+
+/* =========================================
+   BOOKING BUTTON
+   ========================================= */
+
+.site-footer .footer-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 9px 13px;
+    margin-top: 7px;
+
+    background: var(--red);
+    color: var(--linen);
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.site-footer .footer-button:hover {
+    background: var(--red-hover);
+    color: white;
+
+    text-decoration: none;
+}
+
+.site-footer .footer-button svg {
+    width: 16px;
+    height: 16px;
+
+    stroke-width: 1.7;
+}
+
+
+/* =========================================
+   MAP — LARGER WIDTH & HEIGHT
+   ========================================= */
+
+.footer-location {
+    width: 100%;
+    min-width: 0;
+}
+
+.footer-location-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    gap: 10px;
+}
+
+.site-footer .footer-location-heading h3 {
+    margin: 0 0 5px;
+}
+
+
+/* DIRECTIONS LINK */
+
+.footer-directions {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    white-space: nowrap;
+}
+
+.footer-directions svg {
+    width: 14px;
+    height: 14px;
+
+    stroke-width: 1.6;
+}
+
+
+/* GOOGLE MAP */
+
+.footer-map {
+    width: 100%;
+
+    background: var(--forest-light);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+
+    overflow: hidden;
+}
+
+.footer-map iframe {
+    display: block;
+
+    width: 100%;
+    height: 300px;
+
+    border: none;
+}
+
+
+/* =========================================
+   BOTTOM FOOTER
+   ========================================= */
+
+.footer-bottom {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.footer-bottom-links {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.site-footer .footer-bottom a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 11px;
+}
+
+.footer-bottom-links svg {
+    width: 13px;
+    height: 13px;
+
+    stroke-width: 1.6;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    footer.site-footer {
+        padding: 25px 4% 15px;
+    }
+
+    .footer-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 22px;
+    }
+
+    .footer-location {
+        grid-column: 1 / -1;
+    }
+
+    .footer-map iframe {
+        height: 320px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — COMPACT FOOTER
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    footer.site-footer {
+        margin-top: 12px;
+        padding: 20px 14px 14px;
+    }
+
+    .footer-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 20px 14px;
+
+        padding-bottom: 15px;
+    }
+
+
+    /* BRAND ACROSS FULL WIDTH */
+
+    .footer-grid > .footer-column:first-child {
+        grid-column: 1 / -1;
+
+        padding-bottom: 12px;
+
+        border-bottom:
+            1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .site-footer .footer-brand {
+        font-size: 28px;
+
+        margin-bottom: 3px;
+    }
+
+    .footer-column {
+        gap: 5px;
+    }
+
+    .site-footer .footer-column h3 {
+        font-size: 18px;
+
+        margin-bottom: 5px;
+    }
+
+    .site-footer p {
+        font-size: 12px;
+    }
+
+    .site-footer a,
+    .site-footer .footer-text-button {
+        font-size: 12px;
+    }
+
+    .footer-contact-link {
+        gap: 5px;
+    }
+
+    .footer-contact-link svg {
+        width: 12px;
+        height: 12px;
+    }
+
+
+    /* BOOKING BUTTON */
+
+    .site-footer .footer-button {
+        padding: 8px 10px;
+
+        font-size: 13px;
+    }
+
+
+    /* FULL-WIDTH MAP */
+
+    .footer-location {
+        grid-column: 1 / -1;
+    }
+
+    .footer-location-heading {
+        flex-wrap: wrap;
+    }
+
+    .footer-map iframe {
+        height: 300px;
+    }
+
+
+    /* BOTTOM FOOTER */
+
+    .footer-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding-top: 12px;
+
+        font-size: 10px;
+    }
+
+    .footer-bottom-links {
+        display: flex;
+
+        justify-content: space-between;
+
+        width: 100%;
+
+        gap: 12px;
+    }
+
+    .site-footer .footer-bottom a {
+        font-size: 11px;
+    }
+
+}
+
+/* =========================================
+   HEADER — ALIGNED WITH WEBSITE CONTENT
+   ========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    padding: 0;
+
+    background: var(--forest-dark);
+}
+
+
+/* HEADER CONTENT */
+
+.header-container {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 92%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 10px 0;
+
+    gap: 30px;
+}
+
+
+/* LOGOTYPE */
+
+.site-header .brand {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+
+/* DALAHÄST TO THE RIGHT OF THE NAME */
+
+.site-header .brand-symbol {
+    order: 2;
+
+    width: 42px;
+    height: 42px;
+
+    object-fit: contain;
+}
+
+
+/* NAVIGATION */
+
+.site-header nav {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: clamp(18px, 2.5vw, 35px);
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .header-container {
+        width: 94%;
+        padding: 10px 0;
+
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE & SMALL TABLETS
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .header-container {
+        flex-direction: column;
+
+        align-items: center;
+
+        width: 94%;
+        padding: 10px 0;
+
+        gap: 8px;
+    }
+
+    .site-header .brand {
+        font-size: 26px;
+    }
+
+    .site-header .brand-symbol {
+        width: 34px;
+        height: 34px;
+    }
+
+    .site-header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 8px 18px;
+    }
+
+}
+
+
+/* =========================================
+   COMPACT MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .header-container {
+        width: calc(100% - 28px);
+        padding: 8px 0;
+
+        gap: 6px;
+    }
+
+    .site-header .brand {
+        font-size: 24px;
+        gap: 6px;
+    }
+
+    .site-header .brand-symbol {
+        width: 30px;
+        height: 30px;
+    }
+
+    .site-header nav {
+        gap: 6px 12px;
+    }
+
+    .site-header nav a {
+        font-size: 14px;
+    }
+
+}
+
+/* =========================================
+   LANGUAGE SELECTOR
+   ========================================= */
+
+.language-selector {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    color: var(--linen);
+
+    padding: 6px 9px;
+
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+}
+
+.language-selector svg {
+    width: 18px;
+    height: 18px;
+
+    stroke-width: 1.6;
+
+    flex-shrink: 0;
+}
+
+
+/* LANGUAGE DROPDOWN */
+
+.language-selector select {
+    width: auto;
+
+    padding: 0 3px;
+
+    background: transparent;
+    color: var(--linen);
+
+    border: none;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.language-selector select option {
+    background: var(--forest-dark);
+    color: var(--linen);
+}
+
+.language-selector:hover {
+    border-color: var(--linen);
+}
+
+
+/* ORIGINAL TRANSLATION SELECTOR */
+
+#google_translate_element {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .language-selector {
+        gap: 4px;
+        padding: 5px 7px;
+    }
+
+    .language-selector svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .language-selector select {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   RYGGENHUSET — LANGUAGE SELECTOR
+   ========================================= */
+
+.site-header .language-selector {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 6px 8px;
+
+    background: transparent;
+    color: var(--linen);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+
+    flex-shrink: 0;
+}
+
+
+/* GLOBE ICON */
+
+.language-selector svg {
+    width: 17px;
+    height: 17px;
+
+    stroke-width: 1.6;
+
+    flex-shrink: 0;
+}
+
+
+/* SELECT */
+
+.site-header .language-selector select {
+    width: auto;
+
+    padding: 2px;
+
+    background: transparent;
+    color: var(--linen);
+
+    border: none;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+
+/* DROPDOWN OPTIONS */
+
+.language-selector select option {
+    background: var(--forest-dark);
+    color: var(--linen);
+}
+
+
+/* HOVER */
+
+.site-header .language-selector:hover {
+    border-color: var(--linen);
+}
+
+
+/* ALLOW LONGER TRANSLATED NAVIGATION TEXT */
+
+.site-header nav {
+    gap: clamp(12px, 1.6vw, 25px);
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .site-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .site-header nav {
+        gap: 6px 10px;
+    }
+
+    .site-header .language-selector {
+        padding: 4px 6px;
+        gap: 4px;
+    }
+
+    .language-selector svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .site-header .language-selector select {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   LANGUAGE SELECTOR — NO JAVASCRIPT
+   ========================================= */
+
+.site-header .language-selector {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+    padding: 4px 6px;
+
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 4px;
+}
+
+.language-selector svg {
+    width: 17px;
+    height: 17px;
+
+    margin-right: 3px;
+
+    color: var(--linen);
+}
+
+.site-header .language-selector a {
+    padding: 4px 6px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    color: var(--muted);
+
+    text-decoration: none;
+    border-radius: 3px;
+
+    transition: background 0.2s ease;
+}
+
+.site-header .language-selector a.active {
+    background: var(--linen);
+    color: var(--forest-dark);
+}
+
+.site-header .language-selector a:hover {
+    background: var(--forest-light);
+    color: var(--linen);
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .site-header .language-selector {
+        gap: 2px;
+        padding: 3px 4px;
+    }
+
+    .site-header .language-selector a {
+        font-size: 11px;
+        padding: 3px 5px;
+    }
+
+    .language-selector svg {
+        width: 14px;
+        height: 14px;
+    }
+
+}
+
+/* =========================================
+   RYGGENHUSET — LANGUAGE DROPDOWN
+   ========================================= */
+
+.language-dropdown {
+    position: relative;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    color: var(--linen);
+}
+
+
+/* =========================================
+   DROPDOWN TRIGGER
+   ========================================= */
+
+.language-dropdown summary {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 8px 10px;
+
+    background: transparent;
+    color: var(--linen);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    line-height: 1.2;
+
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* REMOVE DEFAULT DROPDOWN ARROW */
+
+.language-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.language-dropdown summary::marker {
+    content: "";
+}
+
+
+/* HOVER & OPEN STATE */
+
+.language-dropdown summary:hover,
+.language-dropdown[open] summary {
+    background: var(--forest-light);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* CUSTOM ARROW */
+
+.language-dropdown summary svg {
+    width: 15px;
+    height: 15px;
+
+    stroke-width: 1.7;
+
+    transition: transform 0.2s ease;
+}
+
+.language-dropdown[open] summary svg {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================
+   FLAGS & ABBREVIATIONS
+   ========================================= */
+
+.language-flag {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-family:
+        "Segoe UI Emoji",
+        "Apple Color Emoji",
+        "Noto Color Emoji",
+        sans-serif;
+
+    font-size: 19px;
+
+    line-height: 1;
+}
+
+.language-code {
+    font-family: Georgia, serif;
+    font-size: 14px;
+
+    font-weight: 400;
+}
+
+
+/* =========================================
+   DROPDOWN MENU
+   ========================================= */
+
+.language-menu {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    right: 0;
+
+    z-index: 1100;
+
+    min-width: 185px;
+
+    padding: 5px;
+
+    background: var(--forest-dark);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================
+   LANGUAGE OPTIONS
+   ========================================= */
+
+.site-header nav .language-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 11px 9px;
+
+    color: var(--linen);
+    background: transparent;
+
+    border-radius: 3px;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background 0.2s ease;
+}
+
+.site-header nav .language-option:hover {
+    background: var(--forest-light);
+    text-decoration: none;
+}
+
+
+/* SELECTED LANGUAGE */
+
+.site-header nav .language-option.active {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+
+/* LANGUAGE NAME */
+
+.language-name {
+    font-size: 13px;
+
+    color: var(--muted);
+}
+
+
+/* CHECKMARK */
+
+.language-check {
+    width: 15px;
+    height: 15px;
+
+    margin-left: auto;
+
+    color: var(--linen);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   MOBILE — COMPACT DROPDOWN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .language-dropdown summary {
+        padding: 6px 7px;
+
+        gap: 5px;
+
+        font-size: 12px;
+    }
+
+    .language-flag {
+        font-size: 16px;
+    }
+
+    .language-code {
+        font-size: 12px;
+    }
+
+    .language-dropdown summary svg {
+        width: 12px;
+        height: 12px;
+    }
+
+    .language-menu {
+        min-width: 165px;
+        top: calc(100% + 5px);
+    }
+
+    .site-header nav .language-option {
+        padding: 10px 8px;
+
+        font-size: 12px;
+
+        gap: 8px;
+    }
+
+    .language-name {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   LANGUAGE FLAGS — NO EMOJIS REQUIRED
+   ========================================= */
+
+.language-flag {
+    display: inline-block;
+
+    position: relative;
+
+    width: 23px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    border-radius: 2px;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 0 1px rgba(255,255,255,.15);
+}
+
+
+/* SWEDISH FLAG */
+
+.flag-se {
+    background:
+        linear-gradient(
+            to right,
+            transparent 30%,
+            #FECC02 30%,
+            #FECC02 43%,
+            transparent 43%
+        ),
+        linear-gradient(
+            to bottom,
+            #006AA7 40%,
+            #FECC02 40%,
+            #FECC02 60%,
+            #006AA7 60%
+        );
+}
+
+
+/* GERMAN FLAG */
+
+.flag-de {
+    background: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #000000 33.33%,
+        #DD0000 33.33%,
+        #DD0000 66.66%,
+        #FFCE00 66.66%,
+        #FFCE00 100%
+    );
+}
+
+
+/* BRITISH FLAG */
+
+.flag-gb {
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 42%,
+            #C8102E 42%,
+            #C8102E 58%,
+            transparent 58%
+        ),
+        linear-gradient(
+            to right,
+            transparent 44%,
+            #C8102E 44%,
+            #C8102E 56%,
+            transparent 56%
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 33%,
+            white 33%,
+            white 67%,
+            transparent 67%
+        ),
+        linear-gradient(
+            to right,
+            transparent 38%,
+            white 38%,
+            white 62%,
+            transparent 62%
+        ),
+        linear-gradient(
+            33deg,
+            transparent 45%,
+            #C8102E 45%,
+            #C8102E 55%,
+            transparent 55%
+        ),
+        linear-gradient(
+            -33deg,
+            transparent 45%,
+            #C8102E 45%,
+            #C8102E 55%,
+            transparent 55%
+        ),
+        linear-gradient(
+            33deg,
+            transparent 39%,
+            white 39%,
+            white 61%,
+            transparent 61%
+        ),
+        linear-gradient(
+            -33deg,
+            transparent 39%,
+            white 39%,
+            white 61%,
+            transparent 61%
+        ),
+        #012169;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .language-flag {
+        width: 20px;
+        height: 13px;
+    }
+
+}
+
+/* =========================================
+   RYGGENHUSET — ADDITIONAL LANGUAGE FLAGS
+   ========================================= */
+
+
+/* NETHERLANDS */
+
+.flag-nl {
+    background-image: linear-gradient(
+        to bottom,
+        #AE1C28 0%,
+        #AE1C28 33.333%,
+        #FFFFFF 33.333%,
+        #FFFFFF 66.666%,
+        #21468B 66.666%,
+        #21468B 100%
+    );
+}
+
+
+/* DENMARK */
+
+.flag-dk {
+    background-image:
+        linear-gradient(
+            to right,
+            transparent 32.43%,
+            #FFFFFF 32.43%,
+            #FFFFFF 43.24%,
+            transparent 43.24%
+        ),
+        linear-gradient(
+            to bottom,
+            #C8102E 42.85%,
+            #FFFFFF 42.85%,
+            #FFFFFF 57.15%,
+            #C8102E 57.15%
+        );
+}
+
+
+/* NORWAY */
+
+.flag-no {
+    background-image:
+        linear-gradient(
+            to right,
+            transparent 31.82%,
+            #00205B 31.82%,
+            #00205B 40.91%,
+            transparent 40.91%
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 43.75%,
+            #00205B 43.75%,
+            #00205B 56.25%,
+            transparent 56.25%
+        ),
+        linear-gradient(
+            to right,
+            transparent 27.27%,
+            #FFFFFF 27.27%,
+            #FFFFFF 45.45%,
+            transparent 45.45%
+        ),
+        linear-gradient(
+            to bottom,
+            #BA0C2F 37.5%,
+            #FFFFFF 37.5%,
+            #FFFFFF 62.5%,
+            #BA0C2F 62.5%
+        );
+}
+
+
+/* FRANCE */
+
+.flag-fr {
+    background-image: linear-gradient(
+        to right,
+        #0055A4 0%,
+        #0055A4 33.333%,
+        #FFFFFF 33.333%,
+        #FFFFFF 66.666%,
+        #EF4135 66.666%,
+        #EF4135 100%
+    );
+}
